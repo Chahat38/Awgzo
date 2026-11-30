@@ -31,20 +31,16 @@ const CSS = `
 
 .awz-warp .tcard{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),#0e0e0e;border:1px solid rgba(255,255,255,.13);border-radius:20px;overflow:visible}
 .awz-warp .tcard.lead{border-color:rgba(var(--ar),.7);background:linear-gradient(160deg,rgba(var(--ar),.14),rgba(255,255,255,.015)),#0e0e0e;box-shadow:0 0 60px rgba(var(--ar),.2)}
-.awz-warp .ph{position:relative;height:250px;border-radius:19px 19px 0 0;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 42%,rgba(var(--ar),.42),transparent 72%),linear-gradient(#171717,#090909)}
-.awz-warp .lead .ph{height:310px}
+.awz-warp .ph{position:relative;width:min(210px,calc(100% - 36px));aspect-ratio:1;height:auto;margin:18px auto 0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 42%,rgba(var(--ar),.42),transparent 72%),linear-gradient(#171717,#090909);border:1px solid rgba(var(--ar),.35)}
+.awz-warp .lead .ph{width:min(250px,calc(100% - 36px));margin-top:22px}
 .awz-warp .ph-fill{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(22px) brightness(.55);opacity:.8;transform:scale(1.06)}
 .awz-warp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:1}
-.awz-warp .ti{position:relative;z-index:1;font:600 4.2rem/1 var(--font-display);color:var(--o2);text-shadow:0 0 30px rgba(var(--ar),.6)}
-.awz-warp .lead .ti{font-size:5.8rem}
+.awz-warp .ti{position:relative;z-index:1;font:600 3.4rem/1 var(--font-display);color:var(--o2);text-shadow:0 0 30px rgba(var(--ar),.6)}
+.awz-warp .lead .ti{font-size:4.2rem}
 .awz-warp .orb{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(var(--ar),.6);animation:awzOrb 14s linear infinite}
 .awz-warp .orb::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--o);box-shadow:0 0 12px var(--o)}
 @keyframes awzOrb{to{transform:rotate(360deg)}}
-.awz-warp .ph u{position:absolute;z-index:2;width:14px;height:14px;border:2px solid var(--o);opacity:.8;text-decoration:none}
-.awz-warp .ph u:nth-of-type(1){top:10px;left:10px;border-right:0;border-bottom:0}
-.awz-warp .ph u:nth-of-type(2){top:10px;right:10px;border-left:0;border-bottom:0}
-.awz-warp .ph u:nth-of-type(3){bottom:10px;left:10px;border-right:0;border-top:0}
-.awz-warp .ph u:nth-of-type(4){bottom:10px;right:10px;border-left:0;border-top:0}
+.awz-warp .ph u{display:none}
 .awz-warp .tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:2;font:600 .62rem var(--font-mono);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;color:#080808;background:var(--o);padding:5px 13px;border-radius:99px}
 .awz-warp .body{padding:18px 20px 22px}
 .awz-warp .body small{font:500 .7rem var(--font-mono);letter-spacing:.2em;color:var(--o)}
