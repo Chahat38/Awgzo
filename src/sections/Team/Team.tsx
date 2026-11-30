@@ -34,7 +34,7 @@ const CSS = `
 .awz-warp .ph{position:relative;width:min(210px,calc(100% - 36px));aspect-ratio:1;height:auto;margin:18px auto 0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 42%,rgba(var(--ar),.42),transparent 72%),linear-gradient(#171717,#090909);border:1px solid rgba(var(--ar),.35)}
 .awz-warp .lead .ph{width:min(250px,calc(100% - 36px));margin-top:22px}
 .awz-warp .ph-fill{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(22px) brightness(.55);opacity:.8;transform:scale(1.06)}
-.awz-warp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:1}
+.awz-warp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.12);transform-origin:center top;z-index:1}
 .awz-warp .ti{position:relative;z-index:1;font:600 3.4rem/1 var(--font-display);color:var(--o2);text-shadow:0 0 30px rgba(var(--ar),.6)}
 .awz-warp .lead .ti{font-size:4.2rem}
 .awz-warp .orb{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(var(--ar),.6);animation:awzOrb 14s linear infinite}
