@@ -281,7 +281,7 @@
 .awgzo-marquee-track {
   display: flex;
   width: max-content;
-  animation: awgzo-marquee 38s linear infinite;
+  animation: awgzo-marquee var(--awgzo-marquee-duration, 38s) linear infinite;
 }
 .awgzo-marquee:hover .awgzo-marquee-track {
   animation-play-state: paused;
@@ -341,7 +341,7 @@
 @media (max-width: 640px) {
   .awgzo-marquee-row { gap: 10px; padding-right: 10px; }
   .awgzo-marquee-item { width: 116px; height: 62px; padding: 6px 10px; border-radius: 14px; }
-  .awgzo-marquee-track { animation-duration: 30s; }
+  .awgzo-marquee-track { animation-duration: var(--awgzo-marquee-duration-mobile, 30s); }
 }
 @media (prefers-reduced-motion: reduce) {
   .awgzo-marquee-track { animation: none; }
