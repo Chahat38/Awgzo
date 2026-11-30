@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { AWGZO_INSTAGRAM_URL } from '../../data/site';
 import { AWGZO_PROJECTS, type AwgzoProject } from '../../data/projects';
+import { pauseVideo, playVideo, prepareVideo } from '../../lib/videoAutoplay';
 import { useReality } from '../../context/RealityContext';
 import { gsap, registerMotionPlugins, ScrollTrigger } from '../../lib/scroll';
 
@@ -101,8 +102,9 @@ export function PortfolioShowcase({ id = 'portfolio' }: { id?: string }) {
   useEffect(() => {
     videoRefs.current.forEach((video, i) => {
       if (!video) return;
-      if (i === activeIdx && visible) video.play().catch(() => {});
-      else video.pause();
+      prepareVideo(video);
+      if (i === activeIdx && visible) playVideo(video);
+      else pauseVideo(video);
     });
   }, [activeIdx, visible]);
 
@@ -221,6 +223,7 @@ export function PortfolioShowcase({ id = 'portfolio' }: { id?: string }) {
                             src={project.videoUrl}
                             poster={project.poster}
                             muted
+                            autoPlay={i === activeIdx}
                             loop
                             playsInline
                             preload="metadata"

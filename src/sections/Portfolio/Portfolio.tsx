@@ -5,6 +5,7 @@ import { AWGZO_PROJECTS, type AwgzoProject, type ProjectKind } from '../../data/
 import { useReality } from '../../context/RealityContext';
 import { SmartImage } from '../../components/common/SmartImage';
 import { GlassCard } from '../../components/ui/Glass';
+import { pauseVideo, playVideo, prepareVideo } from '../../lib/videoAutoplay';
 import { gsap } from '../../lib/scroll';
 
 type FilterKind = 'All' | ProjectKind;
@@ -23,16 +24,40 @@ function ProjectMediaCard({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
 
-  // Play muted MP4 video ONLY on the centered card when Portfolio is visible in viewport
+  // Each card plays its muted preview when its own frame is on screen. This
+  // also works on phones where the whole Portfolio section is taller than the
+  // viewport and a section-level intersection threshold never gets met.
   useEffect(() => {
     const vid = videoRef.current;
-    if (!vid) return;
-    if (sectionVisible && isCentered && !videoFailed) {
-      vid.play().catch(() => {});
-    } else {
-      vid.pause();
-    }
-  }, [isCentered, sectionVisible, videoFailed]);
+    const frame = vid?.parentElement;
+    if (!vid || !frame || videoFailed) return;
+    prepareVideo(vid);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) playVideo(vid);
+        else pauseVideo(vid);
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(frame);
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        pauseVideo(vid);
+        return;
+      }
+      const rect = frame.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) playVideo(vid);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      pauseVideo(vid);
+    };
+  }, [videoFailed]);
 
   return (
     <GlassCard
@@ -64,7 +89,7 @@ function ProjectMediaCard({
             muted
             loop
             playsInline
-            preload="none"
+            preload="metadata"
             title={project.videoTitle}
             aria-label={project.videoDescription ?? `${project.title} preview video`}
             onError={() => setVideoFailed(true)}
