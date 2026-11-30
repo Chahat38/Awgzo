@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import { AWGZO_INSTAGRAM_URL } from '../../data/site';
 import { AWGZO_PROJECTS, type AwgzoProject } from '../../data/projects';
 import { useReality } from '../../context/RealityContext';
 import { gsap, registerMotionPlugins, ScrollTrigger } from '../../lib/scroll';
@@ -254,11 +255,13 @@ export function PortfolioShowcase({ id = 'portfolio' }: { id?: string }) {
                   style={{ top: '100%' }}
                 />
 
-                {/* whole viewfinder opens the case study */}
-                <Link
-                  to={`/work/${active.slug}`}
-                  aria-label={`View ${active.title} case study`}
-                  data-cursor="INSPECT"
+                {/* whole viewfinder opens Instagram */}
+                <a
+                  href={AWGZO_INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${active.title} on Instagram`}
+                  data-cursor="INSTAGRAM"
                   className="absolute inset-0 z-30"
                 />
 
@@ -293,12 +296,14 @@ export function PortfolioShowcase({ id = 'portfolio' }: { id?: string }) {
                     {active.shortDescription}
                   </p>
                 </div>
-                <Link
-                  to={`/work/${active.slug}`}
+                <a
+                  href={AWGZO_INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#e86d22] px-5 py-2.5 text-sm font-semibold text-[#10191f] transition hover:bg-[#ee8a52]"
                 >
-                  View Case Study <ArrowUpRight className="h-4 w-4" />
-                </Link>
+                  View on Instagram <ArrowUpRight className="h-4 w-4" />
+                </a>
               </div>
             </div>
 

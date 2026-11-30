@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Compass, Play } from 'lucide-react';
+import { AWGZO_INSTAGRAM_URL } from '../../data/site';
 import { AWGZO_PROJECTS, type AwgzoProject, type ProjectKind } from '../../data/projects';
 import { useReality } from '../../context/RealityContext';
 import { SmartImage } from '../../components/common/SmartImage';
@@ -47,7 +47,7 @@ function ProjectMediaCard({
       }}
       tone={project.kind === 'AR' ? 'orange' : 'neutral'}
       className="group relative flex h-[360px] w-full shrink-0 flex-col overflow-hidden p-5 sm:h-[380px] lg:h-[400px] lg:w-[320px] xl:w-[370px] cursor-pointer"
-      data-cursor="INSPECT"
+      data-cursor="INSTAGRAM"
     >
       <div className="font-mono-tabular text-[11px]">
         <span className="text-[#e86d22] font-semibold">
@@ -88,7 +88,7 @@ function ProjectMediaCard({
           {project.title}
         </h3>
         <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-white group-hover:text-[#e86d22]">
-          View Case Study <ArrowUpRight className="h-3.5 w-3.5" />
+          View on Instagram <ArrowUpRight className="h-3.5 w-3.5" />
         </span>
       </div>
     </GlassCard>
@@ -97,7 +97,10 @@ function ProjectMediaCard({
 
 export function Portfolio() {
   const { setActiveSection, sceneStateRef } = useReality();
-  const navigate = useNavigate();
+
+  const openInstagram = () => {
+    window.open(AWGZO_INSTAGRAM_URL, '_blank', 'noopener,noreferrer');
+  };
 
   const [filter, setFilter] = useState<FilterKind>('All');
   const [centeredIdx, setCenteredIdx] = useState(0);
@@ -271,7 +274,7 @@ export function Portfolio() {
                   project={project}
                   isCentered={idx === centeredIdx}
                   sectionVisible={sectionVisible}
-                  onSelect={() => navigate(`/work/${project.slug}`)}
+                  onSelect={openInstagram}
                 />
               </div>
             ))}

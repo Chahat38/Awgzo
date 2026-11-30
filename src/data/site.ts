@@ -1,5 +1,7 @@
 import studioPanoUrl from '../assets/images/awgzo_studio_pano_1795169316872.jpg';
 
+export const AWGZO_INSTAGRAM_URL = 'https://www.instagram.com/awgzo';
+
 export const AWGZO_SITE = {
   brandName: 'AWGZO',
   tagline: 'Your Tech & Marketing Wizards',
@@ -40,7 +42,7 @@ export const AWGZO_SITE = {
   },
   socials: [
     { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61564258543995' },
-    { label: 'Instagram', href: 'https://www.instagram.com/awgzo/' },
+    { label: 'Instagram', href: AWGZO_INSTAGRAM_URL },
     { label: 'YouTube', href: 'https://www.youtube.com/@AhmedWaleed-qw3fg' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/awgzo/' },
     { label: 'TikTok', href: 'https://www.tiktok.com/@awgzo7' },
