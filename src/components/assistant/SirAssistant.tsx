@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { createBrandModel } from '../../lib/brandModel';
 import {
   ASSISTANT_SECTIONS,
   EXPLAIN_SECONDS,
@@ -22,7 +22,6 @@ import { scrollToSection } from '../../lib/scroll';
  * - Voice: /audio/<id>.mp3 (ElevenLabs) plays to its end; if missing, browser voice reads the script.
  */
 
-const MODEL_URL = '/assets/awgzo_logo.glb';
 const ACCENT = 0xe86d22;
 /** Set to Math.PI if the model appears to face away from the screen. */
 const FRONT_YAW = 0;
@@ -159,11 +158,9 @@ export default function SirAssistant({
     let disposed = false;
 
     const loadModel = (attempt: number) => {
-      new GLTFLoader().load(
-        MODEL_URL,
-        (gltf) => {
+      createBrandModel()
+        .then((model) => {
           if (disposed) return;
-          const model = gltf.scene;
           const box = new THREE.Box3().setFromObject(model);
           const size = box.getSize(new THREE.Vector3());
           const center = box.getCenter(new THREE.Vector3());
@@ -181,13 +178,11 @@ export default function SirAssistant({
           bot.visible = true;
           layout(true);
           canvas.style.opacity = '1';
-        },
-        undefined,
-        () => {
+        })
+        .catch(() => {
           // slow phone / flaky network: try again a couple of times before giving up
           if (!disposed && attempt < 3) window.setTimeout(() => loadModel(attempt + 1), 1500 * attempt);
-        }
-      );
+        });
     };
     loadModel(1);
 
@@ -586,17 +581,8 @@ export default function SirAssistant({
       stop();
       document.querySelectorAll('[data-assistant-trigger]').forEach((b) => b.remove());
       style.remove();
-      scene.traverse((o) => {
-        const mesh = o as THREE.Mesh;
-        if (mesh.geometry) mesh.geometry.dispose();
-        const mat = mesh.material as THREE.Material | THREE.Material[] | undefined;
-        const mats = Array.isArray(mat) ? mat : mat ? [mat] : [];
-        mats.forEach((m) => {
-          const map = (m as THREE.MeshStandardMaterial).map;
-          if (map) map.dispose();
-          m.dispose();
-        });
-      });
+      // The logo geometry/material are shared with the footer through the
+      // cached model, so they are intentionally not disposed here.
       renderer.dispose();
       box.remove();
       void audioCtx?.close();

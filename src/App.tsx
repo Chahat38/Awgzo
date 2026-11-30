@@ -37,22 +37,21 @@ function AppShell() {
   useEffect(() => {
     if (!loaded || heavyReady) return;
     let cancelled = false;
-    let raf1 = 0;
-    let raf2 = 0;
+    let idleId = 0;
     let timer = 0;
     const run = () => {
       if (!cancelled) setHeavyReady(true);
     };
-    // Wait for the hero to paint before downloading Three.js and the GLB model.
-    raf1 = window.requestAnimationFrame(() => {
-      raf2 = window.requestAnimationFrame(() => {
-        timer = window.setTimeout(run, 300);
-      });
-    });
+    // Wait for the browser to be idle after the hero paints before downloading
+    // Three.js and the GLB model, so opening the site stays lightweight.
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(run, { timeout: 2500 });
+    } else {
+      timer = window.setTimeout(run, 1200);
+    }
     return () => {
       cancelled = true;
-      window.cancelAnimationFrame(raf1);
-      window.cancelAnimationFrame(raf2);
+      if (idleId) window.cancelIdleCallback(idleId);
       window.clearTimeout(timer);
     };
   }, [loaded, heavyReady]);
