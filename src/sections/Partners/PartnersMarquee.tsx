@@ -8,6 +8,7 @@ const PARTNERS = [
   { name: 'Mello', src: '/logos/mello.jpeg' },
   { name: 'KIC', src: '/logos/kic.png' },
   { name: 'YDC', src: '/logos/ydc.png' },
+  { name: 'Q-Tech', src: '/logos/q-tech.png' },
 ];
 
 export function PartnersMarquee() {
