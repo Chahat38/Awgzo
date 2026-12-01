@@ -494,7 +494,7 @@ export function Team() {
                     className="ph-fill"
                     style={{
                       backgroundImage: `url("${m.image}")`,
-                      objectPosition: m.id === 'member-05' ? 'center 12%' : undefined,
+                      objectPosition: m.id === 'member-05' ? 'center 6%' : undefined,
                     }}
                   />
                   <img
@@ -502,7 +502,7 @@ export function Team() {
                     alt={m.name}
                     decoding="async"
                     draggable={false}
-                    style={m.id === 'member-05' ? { objectPosition: 'center 12%' } : undefined}
+                    style={m.id === 'member-05' ? { objectPosition: 'center 6%' } : undefined}
                   />
                 </>
               ) : (
