@@ -6,6 +6,8 @@ const PARTNERS = [
   { name: 'Kohat University of Science & Technology', src: '/logos/kust.jpg' },
   { name: 'PITB', src: '/logos/pitb.png' },
   { name: 'Mello', src: '/logos/mello.jpeg' },
+  { name: 'KIC', src: '/logos/kic.png' },
+  { name: 'YDC', src: '/logos/ydc.png' },
 ];
 
 export function PartnersMarquee() {
