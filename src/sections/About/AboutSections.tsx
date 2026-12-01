@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Eye, Handshake, Layers, MessageCircle, Rocket, Target } from 'lucide-react';
 import { GlassCard } from '../../components/ui/Glass';
-import { AWGZO_PROJECTS } from '../../data/projects';
-import { AWGZO_SITE } from '../../data/site';
-import { getTeamMembers } from '../../data/team';
 import { gsap, registerMotionPlugins } from '../../lib/scroll';
 
 /** Shared scroll-reveal: fades up the heading and every `.about-reveal` child. */
@@ -157,10 +154,10 @@ export function Achievements() {
   useReveal(ref);
 
   const stats = [
-    { value: AWGZO_PROJECTS.length, label: 'Projects delivered' },
-    { value: AWGZO_SITE.servicesVerified.length, label: 'Core services' },
-    { value: getTeamMembers().length, label: 'Specialists in one studio' },
-    { value: 1, label: 'Creative Studio' },
+    { value: 14, suffix: '+', label: 'SHIPPED VR APPS' },
+    { value: 22, suffix: '+', label: 'AR / VR PROJECTS' },
+    { value: 26, suffix: '+', label: 'CERTIFICATIONS' },
+    { value: 8, suffix: '+', label: 'AWARDS / HACKATHONS' },
   ];
 
   useEffect(() => {
@@ -172,14 +169,15 @@ export function Achievements() {
     const ctx = gsap.context(() => {
       nodes.forEach((node) => {
         const end = Number(node.dataset.count) || 0;
+        const suffix = node.dataset.suffix ?? '';
         const counter = { v: 0 };
-        node.textContent = '00';
+        node.textContent = `0${suffix}`;
         gsap.to(counter, {
           v: end,
           duration: 1.4,
           ease: 'power2.out',
           onUpdate: () => {
-            node.textContent = String(Math.round(counter.v)).padStart(2, '0');
+            node.textContent = `${Math.round(counter.v)}${suffix}`;
           },
           scrollTrigger: { trigger: host, start: 'top 85%', once: true },
         });
@@ -203,11 +201,14 @@ export function Achievements() {
             <GlassCard key={stat.label} className="about-reveal rounded-3xl" contentClassName="p-6 sm:p-8">
               <span
                 data-count={stat.value}
+                data-suffix={stat.suffix}
                 className="font-mono-tabular block text-5xl font-semibold leading-none text-[#e86d22] sm:text-6xl"
               >
-                {String(stat.value).padStart(2, '0')}
+                {`${stat.value}${stat.suffix}`}
               </span>
-              <span className="mt-3 block text-sm text-[#9fa3a5]">{stat.label}</span>
+              <span className="mt-3 block text-sm uppercase tracking-[0.12em] text-[#9fa3a5]">
+                {stat.label}
+              </span>
             </GlassCard>
           ))}
         </div>
