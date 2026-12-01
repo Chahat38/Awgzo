@@ -5,56 +5,35 @@ const PARTNERS = [
   { name: 'KPITB', src: '/logos/kpitb.jpg' },
   { name: 'Kohat University of Science & Technology', src: '/logos/kust.jpg' },
   { name: 'PITB', src: '/logos/pitb.png' },
+  { name: 'Mello', src: '/logos/mello.jpeg' },
 ];
-
-function LogoRow({ hidden = false }: { hidden?: boolean }) {
-  return (
-    <ul className="awgzo-marquee-row" aria-hidden={hidden || undefined}>
-      {PARTNERS.map((p) => (
-        <li key={p.name} className="awgzo-marquee-item">
-          <img
-            src={p.src}
-            alt={hidden ? '' : p.name}
-            title={p.name}
-            decoding="async"
-            draggable={false}
-            onError={(e) => {
-              e.currentTarget.parentElement?.classList.add('is-broken');
-            }}
-          />
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function PartnersMarquee() {
   const viewportRef = useRef<HTMLDivElement | null>(null);
-  const [copiesPerHalf, setCopiesPerHalf] = useState(2);
+  const rowRef = useRef<HTMLUListElement | null>(null);
+  const [shift, setShift] = useState(0);
 
-  // Keep enough identical rows on each half of the track so the loop never
-  // runs out of cards on wide screens. Both halves stay equal, so the
-  // translateX(-50%) animation remains seamless.
+  // One unique row only. It drifts gently within its own width, so no logo is
+  // ever duplicated to fill a wide screen.
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
-    if (!viewport) return;
+    const row = rowRef.current;
+    if (!viewport || !row) return;
 
     const measure = () => {
-      const row = viewport.querySelector<HTMLElement>('.awgzo-marquee-row');
-      const rowWidth = row?.getBoundingClientRect().width ?? 700;
-      const needed = Math.max(2, Math.ceil((viewport.clientWidth * 1.15) / Math.max(1, rowWidth)));
-      setCopiesPerHalf((current) => Math.max(current, needed));
+      const overflow = row.scrollWidth - viewport.clientWidth + 24;
+      setShift(Math.max(0, overflow / 2));
     };
 
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(viewport);
+    observer.observe(row);
     return () => observer.disconnect();
   }, []);
 
   const trackStyle = {
-    '--awgzo-marquee-duration': `${38 * copiesPerHalf}s`,
-    '--awgzo-marquee-duration-mobile': `${30 * copiesPerHalf}s`,
+    '--awgzo-marquee-shift': `${Math.round(shift)}px`,
   } as CSSProperties;
 
   return (
@@ -68,9 +47,22 @@ export function PartnersMarquee() {
       </p>
       <div className="awgzo-marquee" ref={viewportRef}>
         <div className="awgzo-marquee-track" style={trackStyle}>
-          {Array.from({ length: copiesPerHalf * 2 }, (_, index) => (
-            <LogoRow key={index} hidden={index >= copiesPerHalf} />
-          ))}
+          <ul className="awgzo-marquee-row" ref={rowRef}>
+            {PARTNERS.map((partner) => (
+              <li key={partner.name} className="awgzo-marquee-item">
+                <img
+                  src={partner.src}
+                  alt={partner.name}
+                  title={partner.name}
+                  decoding="async"
+                  draggable={false}
+                  onError={(event) => {
+                    event.currentTarget.parentElement?.classList.add('is-broken');
+                  }}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
