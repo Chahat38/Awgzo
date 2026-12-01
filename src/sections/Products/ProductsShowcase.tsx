@@ -87,10 +87,23 @@ export function ProductsShowcase() {
                       'radial-gradient(260px 160px at 50% 40%, rgba(232,109,34,0.32), transparent 70%), #10191f',
                   }}
                 >
-                  <span className="grid h-16 w-16 place-items-center rounded-2xl border border-[#e86d22]/50 bg-[#10191f]/70 text-[#ee8a52] shadow-[0_0_32px_rgba(232,109,34,0.35)]">
-                    <Icon className="h-8 w-8" strokeWidth={1.6} />
-                  </span>
-                  <span className="font-mono-tabular absolute left-4 top-4 text-[10px] uppercase tracking-[0.2em] text-white/60">
+                  {product.videoUrl ? (
+                    <video
+                      src={product.videoUrl}
+                      poster={product.poster}
+                      className="absolute inset-0 h-full w-full object-cover"
+                      muted
+                      loop
+                      playsInline
+                      autoPlay
+                      preload="metadata"
+                    />
+                  ) : (
+                    <span className="grid h-16 w-16 place-items-center rounded-2xl border border-[#e86d22]/50 bg-[#10191f]/70 text-[#ee8a52] shadow-[0_0_32px_rgba(232,109,34,0.35)]">
+                      <Icon className="h-8 w-8" strokeWidth={1.6} />
+                    </span>
+                  )}
+                  <span className="font-mono-tabular absolute left-4 top-4 z-10 rounded-full bg-[#10191f]/55 px-2 py-1 text-[10px] uppercase tracking-[0.2em] text-white/80 backdrop-blur-sm">
                     {product.tag}
                   </span>
                 </div>

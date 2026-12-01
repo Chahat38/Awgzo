@@ -11,6 +11,8 @@ export interface AwgzoProduct {
   description: string;
   icon: ProductIcon;
   url: string;
+  videoUrl?: string;
+  poster?: string;
 }
 
 export const AWGZO_PRODUCTS: AwgzoProduct[] = [
@@ -58,5 +60,6 @@ export const AWGZO_PRODUCTS: AwgzoProduct[] = [
       'Interactive AR chemistry lab where you can explore experiments and reactions in an immersive learning experience.',
     icon: 'flask',
     url: 'https://lab-tan-beta.vercel.app/',
+    videoUrl: '/videos/ar-chemist-lab.mp4',
   },
 ];
