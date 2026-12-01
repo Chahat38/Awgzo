@@ -41,7 +41,7 @@ const CSS = `
 .awz-warp .orb::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--o);box-shadow:0 0 12px var(--o)}
 @keyframes awzOrb{to{transform:rotate(360deg)}}
 .awz-warp .ph u{display:none}
-.awz-warp .tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:2;font:600 .62rem var(--font-mono);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;color:#080808;background:var(--o);padding:5px 13px;border-radius:99px}
+.awz-warp .tag{position:absolute;top:28px;left:50%;transform:translateX(-50%);z-index:2;font:600 .62rem var(--font-mono);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;color:#080808;background:var(--o);padding:5px 13px;border-radius:99px}
 .awz-warp .body{padding:18px 20px 22px}
 .awz-warp .body small{font:500 .7rem var(--font-mono);letter-spacing:.2em;color:var(--o)}
 .awz-warp .body h3{margin:5px 0 6px;font:600 1.45rem/1.1 var(--font-display)}
@@ -492,8 +492,20 @@ export function Team() {
               {i === 0 && <em className="tag">Founder &amp; CEO</em>}
               {m.image ? (
                 <>
-                  <div className="ph-fill" style={{ backgroundImage: `url("${m.image}")` }} />
-                  <img src={m.image} alt={m.name} decoding="async" draggable={false} />
+                  <div
+                    className="ph-fill"
+                    style={{
+                      backgroundImage: `url("${m.image}")`,
+                      objectPosition: m.id === 'member-05' ? 'center 12%' : undefined,
+                    }}
+                  />
+                  <img
+                    src={m.image}
+                    alt={m.name}
+                    decoding="async"
+                    draggable={false}
+                    style={m.id === 'member-05' ? { objectPosition: 'center 12%' } : undefined}
+                  />
                 </>
               ) : (
                 <>

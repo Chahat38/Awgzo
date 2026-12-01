@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, Clock, Compass, Gamepad2, Hand, ScanFace } from 'lucide-react';
+import { ArrowUpRight, Clock, Compass, FlaskConical, Gamepad2, Hand, ScanFace } from 'lucide-react';
 import { AWGZO_PRODUCTS, type ProductIcon } from '../../data/products';
 import { GlassCard } from '../../components/ui/Glass';
 import { gsap, registerMotionPlugins } from '../../lib/scroll';
@@ -9,6 +9,7 @@ const ICONS: Record<ProductIcon, typeof Compass> = {
   face: ScanFace,
   hand: Hand,
   game: Gamepad2,
+  flask: FlaskConical,
 };
 
 export function ProductsShowcase() {

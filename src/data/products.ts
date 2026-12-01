@@ -2,7 +2,7 @@
  * AWGZO products shown on the /products page.
  * To add a link later, just paste the website into `url` (empty string = "coming soon" button).
  */
-export type ProductIcon = 'compass' | 'face' | 'hand' | 'game';
+export type ProductIcon = 'compass' | 'face' | 'hand' | 'game' | 'flask';
 
 export interface AwgzoProduct {
   id: string;
@@ -49,5 +49,14 @@ export const AWGZO_PRODUCTS: AwgzoProduct[] = [
       'Surface-tracked AR bowling game that turns any table into a playable lane. Open it on your phone and start rolling.',
     icon: 'game',
     url: 'https://bowling-ar.vercel.app/',
+  },
+  {
+    id: 'ar-chemist-lab',
+    name: 'AR Chemist Lab',
+    tag: 'AR · Education',
+    description:
+      'Interactive AR chemistry lab where you can explore experiments and reactions in an immersive learning experience.',
+    icon: 'flask',
+    url: 'https://lab-tan-beta.vercel.app/',
   },
 ];
