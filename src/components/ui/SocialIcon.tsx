@@ -1,23 +1,84 @@
-import type { ComponentType } from 'react';
-import { Facebook, Instagram, Linkedin, Music2, Youtube, type LucideProps } from 'lucide-react';
+import { useId, type SVGProps } from 'react';
 
-function TikTokIcon(props: LucideProps) {
+type IconProps = SVGProps<SVGSVGElement>;
+
+/** Original Facebook "f" brand mark. */
+function FacebookIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" {...props}>
-      <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+    <svg viewBox="0 0 320 512" fill="#1877F2" aria-hidden="true" focusable="false" {...props}>
+      <path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z" />
     </svg>
   );
 }
 
-const SOCIAL_ICONS: Record<string, ComponentType<LucideProps>> = {
-  Facebook,
-  Instagram,
-  Youtube,
-  Linkedin,
-  TikTok: TikTokIcon,
-};
+/** Original Instagram camera mark with the official colour gradient. */
+function InstagramIcon(props: IconProps) {
+  const gradientId = `awgzo-ig-${useId().replace(/:/g, '')}`;
+  return (
+    <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false" {...props}>
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#FEDA75" />
+          <stop offset="0.3" stopColor="#FA7E1E" />
+          <stop offset="0.55" stopColor="#D62976" />
+          <stop offset="0.8" stopColor="#962FBF" />
+          <stop offset="1" stopColor="#4F5BD5" />
+        </linearGradient>
+      </defs>
+      <path
+        fill={`url(#${gradientId})`}
+        d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+      />
+    </svg>
+  );
+}
 
-export function SocialIcon({ label, ...props }: { label: string } & LucideProps) {
-  const Icon = SOCIAL_ICONS[label] ?? Music2;
-  return <Icon aria-hidden="true" {...props} />;
+/** Original LinkedIn "in" brand mark. */
+function LinkedinIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 448 512" fill="#0A66C2" aria-hidden="true" focusable="false" {...props}>
+      <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
+    </svg>
+  );
+}
+
+/** Original TikTok note with its cyan/red offset treatment. */
+function TikTokIcon(props: IconProps) {
+  const path =
+    'M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z';
+  return (
+    <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false" {...props}>
+      <path d={path} fill="#25F4EE" transform="translate(-10 -8)" />
+      <path d={path} fill="#FE2C55" transform="translate(10 8)" />
+      <path d={path} fill="#fff" />
+    </svg>
+  );
+}
+
+/** Original YouTube play mark (red body, white play). */
+function YoutubeIcon(props: IconProps) {
+  const body =
+    'M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z';
+  return (
+    <svg viewBox="0 0 576 512" aria-hidden="true" focusable="false" {...props}>
+      <path d="M232.145 337.591V175.185l142.739 81.205-142.739 81.201z" fill="#fff" />
+      <path d={body} fill="#FF0000" fillRule="evenodd" clipRule="evenodd" />
+    </svg>
+  );
+}
+
+const SOCIAL_ICONS = {
+  Facebook: FacebookIcon,
+  Instagram: InstagramIcon,
+  LinkedIn: LinkedinIcon,
+  TikTok: TikTokIcon,
+  YouTube: YoutubeIcon,
+} as const;
+
+type SocialLabel = keyof typeof SOCIAL_ICONS;
+
+export function SocialIcon({ label, ...props }: { label: string } & IconProps) {
+  const Icon = SOCIAL_ICONS[label as SocialLabel];
+  if (!Icon) return null;
+  return <Icon {...props} />;
 }
