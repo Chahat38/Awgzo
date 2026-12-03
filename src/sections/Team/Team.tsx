@@ -475,7 +475,7 @@ export function Team() {
         <h2>
           Meet the <em>AR VR XR</em> Team
         </h2>
-        <p>Seven specialists, one studio. Scroll — the crew warps in through the scanner tunnel and locks on one by one.</p>
+        <p>Eight specialists, one studio. Scroll — the crew warps in through the scanner tunnel and locks on one by one.</p>
       </div>
 
       <div className="awz-spacer" ref={spacerRef} aria-hidden="true" />

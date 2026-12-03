@@ -16,9 +16,21 @@ export const AWGZO_TEAM: TeamMember[] = [
     id: 'member-01',
     index: '01',
     name: 'Ahmad Waleed',
-    role: 'Founder & CEO | AR Developer',
-    bio: 'Founder and CEO leading AR development and AR VR XR strategy.',
+    role: 'Founder & CEO | XR Director',
+    bio: 'Founder and CEO directing AR, VR and XR strategy and immersive product development.',
     image: '/images/team/ahmad-waleed.jpeg',
+    links: {
+      linkedin: 'https://www.linkedin.com/company/awgzo/',
+      instagram: 'https://www.instagram.com/awgzo/',
+    },
+  },
+  {
+    id: 'member-08',
+    index: '08',
+    name: 'Mian Behzad Nadeem',
+    role: 'Co-Founder & Experience Designer',
+    bio: 'Co-founder and experience designer shaping immersive AR, VR and WebXR experiences and creative direction.',
+    image: '/images/team/mian-behzad.jpeg',
     links: {
       linkedin: 'https://www.linkedin.com/company/awgzo/',
       instagram: 'https://www.instagram.com/awgzo/',
