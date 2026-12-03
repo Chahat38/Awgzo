@@ -16,17 +16,16 @@ const CSS = `
 .awz-warp .awz-spacer{height:0;pointer-events:none}
 .awz-warp .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:34px 26px;width:min(1240px,calc(100% - 12vw));margin:0 auto;padding:32px 0 120px}
 @media(min-width:901px){
-  .awz-warp .c1{grid-column:5/span 4}.awz-warp .c2{grid-column:1/span 4}.awz-warp .c3{grid-column:5/span 4}
-  .awz-warp .c4{grid-column:9/span 4}.awz-warp .c5{grid-column:1/span 4}.awz-warp .c6{grid-column:5/span 4}
-  .awz-warp .c7{grid-column:9/span 4}
+  .awz-warp .c1{grid-column:3/span 4;grid-row:1}.awz-warp .c2{grid-column:7/span 4;grid-row:1}
+  .awz-warp .c3{grid-column:1/span 4;grid-row:2}.awz-warp .c4{grid-column:5/span 4;grid-row:2}.awz-warp .c5{grid-column:9/span 4;grid-row:2}
+  .awz-warp .c6{grid-column:1/span 4;grid-row:3}.awz-warp .c7{grid-column:5/span 4;grid-row:3}.awz-warp .c8{grid-column:9/span 4;grid-row:3}
 }
 @media(max-width:900px){
   .awz-warp .grid{grid-template-columns:repeat(2,1fr);width:min(760px,calc(100% - 10vw))}
-  .awz-warp .c1{grid-column:1/-1;max-width:430px;width:100%;justify-self:center}
+  .awz-warp .c1,.awz-warp .c2{max-width:none;width:100%}
 }
 @media(max-width:560px){
   .awz-warp .grid{grid-template-columns:1fr;width:calc(100% - 10vw)}
-  .awz-warp .c1{max-width:none}
 }
 
 .awz-warp .tcard{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),#0e0e0e;border:1px solid rgba(255,255,255,.13);border-radius:20px;overflow:visible}
@@ -482,7 +481,7 @@ export function Team() {
       <div className="grid" ref={gridRef}>
         {members.map((m, i) => (
           <article
-            className={`tcard awz-card c${i + 1}${i === 0 ? ' lead' : ''}`}
+            className={`tcard awz-card c${i + 1}${i < 2 ? ' lead' : ''}`}
             data-name={m.name}
             key={m.id}
             style={{ opacity: 0, visibility: 'hidden' }}
