@@ -4,7 +4,7 @@ import { useReality } from '../../context/RealityContext';
 
 /* "Meet the AR VR XR Team" - 2s AR Scanner Warp scroll animation. Used on Home and About. */
 const CSS = `
-/* ═════════ AWGZO TEAM · AR SCANNER WARP (2s) ═════════ */
+/* ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ AWGZO TEAM ┬╖ AR SCANNER WARP (2s) ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ */
 .awz-warp{--o:#e86d22;--o2:#ff9a55;--ar:232,109,34;--ink:#f7f8f7;--mute:#a7afb3;position:relative;background:#080808;color:var(--ink);font-family:var(--font-sans);padding:0 0 80px;overflow:hidden}
 .awz-warp *{box-sizing:border-box}
 .awz-warp .intro{padding:clamp(70px,11vh,110px) 6vw 0;text-align:center}
@@ -55,12 +55,6 @@ const CSS = `
 .awz-warp .awz-card::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:var(--edge,0);will-change:opacity;box-shadow:inset 0 0 0 1px rgb(var(--ar)),0 0 36px rgba(var(--ar),.5)}
 .awz-warp .awz-card::after{content:"";position:absolute;inset:-9px;z-index:5;pointer-events:none;opacity:var(--lock,0);transform:scale(calc(1.16 - var(--lock,0)*.16));background:linear-gradient(rgb(var(--ar)),rgb(var(--ar))) 0 0/26px 2px no-repeat,linear-gradient(rgb(var(--ar)),rgb(var(--ar))) 0 0/2px 26px no-repeat,linear-gradient(rgb(var(--ar)),rgb(var(--ar))) 100% 0/26px 2px no-repeat,linear-gradient(rgb(var(--ar)),rgb(var(--ar))) 100% 0/2px 26px no-repeat,linear-gradient(rgb(var(--ar)),rgb(var(--ar))) 0 100%/26px 2px no-repeat,linear-gradient(rgb(var(--ar)),rgb(var(--ar))) 0 100%/2px 26px no-repeat,linear-gradient(rgb(var(--ar)),rgb(var(--ar))) 100% 100%/26px 2px no-repeat,linear-gradient(rgb(var(--ar)),rgb(var(--ar))) 100% 100%/2px 26px no-repeat}
 .awz-warp .awz-aura{position:fixed;left:50%;top:50%;width:100vmin;height:100vmin;margin:-50vmin 0 0 -50vmin;border-radius:50%;pointer-events:none;z-index:0;opacity:0;will-change:opacity;background:radial-gradient(circle,rgba(var(--ar),.3),rgba(var(--ar),.07) 42%,transparent 68%)}
-.awz-warp .awz-hud{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;font:600 11px/1.2 var(--font-mono);letter-spacing:.16em;color:rgb(var(--ar))}
-.awz-warp .awz-ret{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px}
-.awz-warp .awz-ret svg{width:100%;height:100%;overflow:visible}
-.awz-warp .awz-hud .t{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 0 12px rgba(var(--ar),.7)}
-.awz-warp .awz-hud .tl{position:absolute;left:24px;top:24px;opacity:.8}
-.awz-warp .awz-hud .tr{position:absolute;right:24px;top:24px;opacity:.8}
 .awz-warp .awz-bar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:45;pointer-events:none;background:linear-gradient(90deg,rgba(var(--ar),.2),rgb(var(--ar)))}
 @media(hover:none),(pointer:coarse){.awz-warp .orb{animation:none}}
 @media(prefers-reduced-motion:reduce){.awz-warp .orb{animation:none}}
@@ -143,12 +137,6 @@ export function Team() {
   const spacerRef = useRef<HTMLDivElement | null>(null);
   const auraRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
-  const hudRef = useRef<HTMLDivElement | null>(null);
-  const r1Ref = useRef<SVGGElement | null>(null);
-  const r2Ref = useRef<SVGGElement | null>(null);
-  const t1Ref = useRef<HTMLDivElement | null>(null);
-  const t2Ref = useRef<HTMLDivElement | null>(null);
-  const pctRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -178,12 +166,6 @@ export function Team() {
     const beamEls = cards.map((c) => c.querySelector<HTMLElement>('.awz-beam'));
     const aura = auraRef.current;
     const bar = barRef.current;
-    const hud = hudRef.current;
-    const r1 = r1Ref.current;
-    const r2 = r2Ref.current;
-    const t1 = t1Ref.current;
-    const t2 = t2Ref.current;
-    const pct = pctRef.current;
 
     if (RM || cards.length === 0) {
       cards.forEach((c) => {
@@ -201,7 +183,7 @@ export function Team() {
     let vw = 0, vh = 0, Z0 = 1900, R0 = 0, ST = 0, P0 = 0, Pend = 0, gx = 0, gy = 0;
     let info: CardInfo[] = [], startS: number[] = [], endS: number[] = [], settled: boolean[] = [];
     let Scur = window.scrollY, TRIG = 0, played = false, t0 = 0;
-    let running = false, idle = 0, lastLocked = -1, lastScan = '', raf = 0;
+    let running = false, idle = 0, raf = 0;
     let resizeTimer = 0;
     const hov: HoverState[] = cards.map(() => ({ rx: 0, ry: 0, trx: 0, try_: 0 }));
 
@@ -354,18 +336,7 @@ export function Team() {
         s.setProperty('--edge', clamp(0.75 * (1 - raw) + 0.5 * Math.sin(PI * clamp(raw * 1.1, 0, 1)) + 0.6 * lock, 0, 1).toFixed(3));
       });
 
-      const hudOn = clamp(P * 9, 0, 1) * (1 - clamp((P - 0.42) / 0.3, 0, 1));
-      if (hud) hud.style.opacity = hudOn.toFixed(3);
       if (aura) aura.style.opacity = (clamp(P * 6, 0, 1) * (1 - clamp((P - 0.6) / 0.35, 0, 1))).toFixed(3);
-      if (r1) r1.style.transform = `rotate(${(P * 540).toFixed(1)}deg)`;
-      if (r2) r2.style.transform = `rotate(${(-P * 900).toFixed(1)}deg)`;
-      if (locked !== lastLocked || scanNow !== lastScan) {
-        lastLocked = locked;
-        lastScan = scanNow;
-        if (t1) t1.textContent = locked >= N ? 'ALL CREW LOCKED' : (scanNow ? `SCANNING · ${scanNow.toUpperCase()}` : 'SCANNING');
-        if (t2) t2.textContent = `CREW LOCKED ${pad(locked)} / ${pad(N)}`;
-      }
-      if (pct) pct.textContent = `00${Math.round(P * 100)}`.slice(-3) + '%';
       if (bar) bar.style.transform = `scaleX(${P.toFixed(4)})`;
 
       if (work) {
@@ -446,35 +417,13 @@ export function Team() {
 
       <div className="awz-aura" ref={auraRef} aria-hidden="true" />
       <div className="awz-bar" ref={barRef} aria-hidden="true" />
-      <div className="awz-hud" ref={hudRef} aria-hidden="true">
-        <div className="awz-ret">
-          <svg viewBox="-110 -110 220 220" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <g className="r1" ref={r1Ref}>
-              <circle r="100" strokeDasharray="4 10" opacity=".7" />
-            </g>
-            <g className="r2" ref={r2Ref}>
-              <circle r="78" strokeDasharray="46 20" opacity=".9" />
-              <path d="M0-108v14M0 94v14M-108 0h14M94 0h14" />
-            </g>
-            <circle r="3" fill="currentColor" />
-          </svg>
-        </div>
-        <div className="t" style={{ top: 'calc(50% + 138px)' }} ref={t1Ref}>
-          SCANNING
-        </div>
-        <div className="t" style={{ top: 'calc(50% + 158px)', opacity: 0.7 }} ref={t2Ref} />
-        <div className="tl">AWGZO · CREW SCAN</div>
-        <div className="tr" ref={pctRef}>
-          000%
-        </div>
-      </div>
 
       <div className="intro">
-        <span className="kick">04 · The crew / no superheroes</span>
+        <span className="kick">04 ┬╖ The crew / no superheroes</span>
         <h2>
           Meet the <em>AR VR XR</em> Team
         </h2>
-        <p>Eight specialists, one studio. Scroll — the crew warps in through the scanner tunnel and locks on one by one.</p>
+        <p>Eight specialists, one studio. Scroll ΓÇö the crew warps in through the scanner tunnel and locks on one by one.</p>
       </div>
 
       <div className="awz-spacer" ref={spacerRef} aria-hidden="true" />
