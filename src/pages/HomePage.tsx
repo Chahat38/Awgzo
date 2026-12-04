@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Hero } from '../sections/Hero/Hero';
-import { Portfolio } from '../sections/Portfolio/Portfolio';
 import { RealityLab } from '../sections/RealityLab/RealityLab';
 import { PartnersMarquee } from '../sections/Partners/PartnersMarquee';
 import { Team } from '../sections/Team/Team';
@@ -65,7 +64,6 @@ export default function HomePage({ loaderDone = true }: { loaderDone?: boolean }
         <Hero loaderDone={loaderDone} />
         <ServicesSlot />
         <PortfolioShowcase id="portfolio-showcase" />
-        <Portfolio />
         <RealityLab />
         <PartnersMarquee />
         <Team />

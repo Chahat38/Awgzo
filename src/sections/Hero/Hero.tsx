@@ -86,7 +86,7 @@ export function Hero({ loaderDone: _loaderDone = true }: { loaderDone?: boolean 
 
             <button
               type="button"
-              onClick={() => scrollToSection('portfolio')}
+              onClick={() => scrollToSection('portfolio-showcase')}
               className="text-sm font-semibold text-white underline-offset-4 hover:text-[#e86d22] hover:underline"
             >
               See Our AR Work

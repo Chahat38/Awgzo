@@ -107,7 +107,7 @@ export default function ProjectDetailPage() {
       <main className="relative z-10 min-h-screen pt-28 pb-20">
         <div className="mx-auto max-w-[1200px] px-6 lg:px-12">
           <Link
-            to="/?section=portfolio"
+            to="/?section=portfolio-showcase"
             className="inline-flex items-center gap-2 font-mono-tabular text-xs font-medium text-[#9fa3a5] transition hover:text-[#e86d22]"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Selected AR &amp; Web Work

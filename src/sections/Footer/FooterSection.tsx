@@ -169,7 +169,7 @@ export function FooterSection() {
               <h4 className="mb-[10px] text-xs uppercase tracking-[0.2em] text-[#ee8a52]">Quick Links</h4>
               <Link to="/?section=hero" className="block text-sm leading-[1.8] text-[#9fa3a5] no-underline">Home</Link>
               <Link to="/services" className="block text-sm leading-[1.8] text-[#9fa3a5] no-underline">Services</Link>
-              <Link to="/?section=portfolio" className="block text-sm leading-[1.8] text-[#9fa3a5] no-underline">Work</Link>
+              <Link to="/?section=portfolio-showcase" className="block text-sm leading-[1.8] text-[#9fa3a5] no-underline">Work</Link>
               <Link to="/products" className="block text-sm leading-[1.8] text-[#9fa3a5] no-underline">AR Lab</Link>
               <Link to="/?section=team" className="block text-sm leading-[1.8] text-[#9fa3a5] no-underline">Team</Link>
               <Link to="/contact" className="block text-sm leading-[1.8] text-[#9fa3a5] no-underline">Contact</Link>

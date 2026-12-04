@@ -9,7 +9,7 @@ export const AWGZO_SITE = {
   heroSubheadline: 'AR, VR and WebXR development for brands.',
   intro:
     'AWGZO is an AR VR XR agency. We build AR try-on, VR experiences, WebXR, TikTok effects, websites, software and marketing.',
-  logoUrl: 'https://awgzo.com/wp-content/uploads/2025/04/Awgzo-logo-3-e1743884108133.webp',
+  logoUrl: '/favicon.webp',
   logoIncludesWordmark: true,
   panoHorizonImage: studioPanoUrl,
   servicesVerified: [
