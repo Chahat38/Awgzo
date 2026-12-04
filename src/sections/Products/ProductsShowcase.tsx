@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, Clock, Compass, FlaskConical, Gamepad2, Hand, ScanFace } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Compass, FlaskConical, Gamepad2, Hand, ScanFace } from 'lucide-react';
 import { AWGZO_PRODUCTS, type ProductIcon } from '../../data/products';
 import { GlassCard } from '../../components/ui/Glass';
 import { gsap, registerMotionPlugins } from '../../lib/scroll';
@@ -62,8 +63,7 @@ export function ProductsShowcase() {
             Our <span className="text-[#e86d22]">Products</span>
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#9fa3a5]">
-            Live AR and web products made in our studio. Open any product to try it
-            yourself.
+            Live AR and web products made in our studio. Open any product to see what it does and why it works.
           </p>
         </div>
 
@@ -73,7 +73,6 @@ export function ProductsShowcase() {
         >
           {AWGZO_PRODUCTS.map((product) => {
             const Icon = ICONS[product.icon];
-            const hasLink = product.url.trim().length > 0;
             return (
               <GlassCard
                 key={product.id}
@@ -114,26 +113,12 @@ export function ProductsShowcase() {
                     {product.description}
                   </p>
 
-                  {hasLink ? (
-                    <a
-                      href={product.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center justify-center gap-2 self-start rounded-full bg-gradient-to-br from-[#e86d22] to-[#ee8a52] px-6 py-3 text-sm font-bold text-[#10191f] no-underline transition hover:brightness-110"
-                    >
-                      Visit Website <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled
-                      aria-disabled="true"
-                      title="Website link coming soon"
-                      className="mt-5 inline-flex cursor-not-allowed items-center justify-center gap-2 self-start rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white/55"
-                    >
-                      <Clock className="h-4 w-4" /> Link Coming Soon
-                    </button>
-                  )}
+                  <Link
+                    to={`/products/${product.id}`}
+                    className="mt-5 inline-flex items-center justify-center gap-2 self-start rounded-full bg-gradient-to-br from-[#e86d22] to-[#ee8a52] px-6 py-3 text-sm font-bold text-[#10191f] no-underline transition hover:brightness-110"
+                  >
+                    Visit Site <ArrowUpRight className="h-4 w-4" />
+                  </Link>
                 </div>
               </GlassCard>
             );
