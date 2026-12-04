@@ -96,6 +96,13 @@ export function RealityLab() {
   const radialDwellRefs = useRef<(HTMLDivElement | null)[]>([]);
   const radialTitleRef = useRef<HTMLDivElement | null>(null);
 
+  // HUD live telemetry DOM refs (zero per-frame React state updates)
+  const hudCoordsRef = useRef<HTMLSpanElement | null>(null);
+  const hudStateRef = useRef<HTMLSpanElement | null>(null);
+  const hudPinchTextRef = useRef<HTMLSpanElement | null>(null);
+  const hudPinchBarRef = useRef<HTMLDivElement | null>(null);
+  const hudFpsRef = useRef<HTMLSpanElement | null>(null);
+  const hudConfRef = useRef<HTMLSpanElement | null>(null);
 
   // UI Toggles & Cards
   const [mobileTab, setMobileTab] = useState<'AR' | 'VR'>('AR');
@@ -267,6 +274,12 @@ export function RealityLab() {
     setHandScrollEnabled(false);
     setCameraStatus('Camera stopped. Video stays strictly on your device.');
 
+    if (hudCoordsRef.current) hudCoordsRef.current.textContent = '— / —';
+    if (hudStateRef.current) hudStateRef.current.textContent = 'IDLE';
+    if (hudPinchTextRef.current) hudPinchTextRef.current.textContent = '—';
+    if (hudPinchBarRef.current) hudPinchBarRef.current.style.width = '0%';
+    if (hudConfRef.current) hudConfRef.current.textContent = '—';
+    if (hudFpsRef.current) hudFpsRef.current.textContent = '0';
   }, [setCameraRunning, setHandScrollEnabled, setWholePageHandControl]);
 
   useEffect(() => {
@@ -633,6 +646,9 @@ export function RealityLab() {
         cachedTargetsRef.current
       );
 
+      // Update floating HUD telemetry directly via DOM refs
+      if (hudFpsRef.current) hudFpsRef.current.textContent = `${Math.round(fpsSmoothRef.current)}`;
+      if (hudStateRef.current) hudStateRef.current.textContent = out.gestureState;
 
       if (!out.detected) {
         if (reticleRef.current) reticleRef.current.style.opacity = '0';
@@ -641,11 +657,30 @@ export function RealityLab() {
           prevHoverElRef.current = null;
         }
         setRaiseHandVisible(out.raisedPromptVisible);
+        if (hudCoordsRef.current) hudCoordsRef.current.textContent = '— / —';
+        if (hudConfRef.current) hudConfRef.current.textContent = '—';
+        if (hudPinchTextRef.current) hudPinchTextRef.current.textContent = '—';
+        if (hudPinchBarRef.current) hudPinchBarRef.current.style.width = '0%';
         return;
       }
 
       setRaiseHandVisible(false);
 
+      // Telemetry text updates
+      if (hudCoordsRef.current) {
+        hudCoordsRef.current.textContent = `${Math.round(out.cursorX)} / ${Math.round(out.cursorY)}`;
+      }
+      if (hudConfRef.current) {
+        hudConfRef.current.textContent = `${Math.round(out.confidence * 100)}%`;
+      }
+      if (hudPinchTextRef.current) {
+        hudPinchTextRef.current.textContent = out.pinchRatio.toFixed(2);
+      }
+      if (hudPinchBarRef.current) {
+        // Fill higher as fingers come closer (< 0.22 threshold)
+        const clamped = Math.max(0, Math.min(1, 1 - (out.pinchRatio - 0.12) / 0.55));
+        hudPinchBarRef.current.style.width = `${Math.round(clamped * 100)}%`;
+      }
 
       // Tutorial step 1 completion: move cursor > 45px
       if (optsRef.current.tutorialStep === 1) {

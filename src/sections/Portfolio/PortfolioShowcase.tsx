@@ -244,7 +244,7 @@ export function PortfolioShowcase({ id = 'portfolio' }: { id?: string }) {
                   ))}
                 </div>
 
-                {/* readability shade */}
+                {/* shade for readable HUD */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#10191f]/70 via-transparent to-[#10191f]/35"
@@ -267,6 +267,22 @@ export function PortfolioShowcase({ id = 'portfolio' }: { id?: string }) {
                   data-cursor="INSTAGRAM"
                   className="absolute inset-0 z-30"
                 />
+
+                {/* viewfinder corners + HUD */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-40">
+                  <span className="absolute left-4 top-4 h-5 w-5 border-l-2 border-t-2 border-[#e86d22]" />
+                  <span className="absolute right-4 top-4 h-5 w-5 border-r-2 border-t-2 border-[#e86d22]" />
+                  <span className="absolute bottom-4 left-4 h-5 w-5 border-b-2 border-l-2 border-[#e86d22]" />
+                  <span className="absolute bottom-4 right-4 h-5 w-5 border-b-2 border-r-2 border-[#e86d22]" />
+
+                  <div className="absolute left-9 top-[22px] flex items-center gap-2 font-mono-tabular text-[11px] font-semibold text-white">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-[#e86d22]" />
+                    <span>{active.kind}</span>
+                  </div>
+                  <div className="absolute right-9 top-[22px] font-mono-tabular text-[11px] font-semibold text-white">
+                    {pad(activeIdx + 1)} / {pad(total)}
+                  </div>
+                </div>
               </div>
 
               {/* project info */}
