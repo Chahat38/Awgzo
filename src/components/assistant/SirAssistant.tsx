@@ -128,7 +128,7 @@ export default function SirAssistant({
     label.textContent = 'XR / VR';
     frame.append(canvas, label);
     box.appendChild(frame);
-    document.body.appendChild(box);
+    // Floating 3D model box intentionally not mounted (removed from the page).
 
     const style = document.createElement('style');
     style.id = STYLE_ID;
@@ -184,7 +184,6 @@ export default function SirAssistant({
           if (!disposed && attempt < 3) window.setTimeout(() => loadModel(attempt + 1), 1500 * attempt);
         });
     };
-    loadModel(1);
 
     // ---------- layout: the assistant lives in a fixed box in the bottom-left corner ----------
     const visH = 2 * 10 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -476,7 +475,7 @@ export default function SirAssistant({
       }
       hasTargets = found > 0;
       // the assistant box is shown on every page, even where no "i" button exists
-      box.style.display = loaded ? 'block' : 'none';
+      box.style.display = 'none';
       if (!hasTargets && activeId) stop();
     };
 
@@ -521,8 +520,7 @@ export default function SirAssistant({
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
     const tick = (now: number) => {
-      raf = requestAnimationFrame(tick);
-      const dt = Math.min((now - last) / 1000, 0.05);
+        const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       const t = now / 1000;
 
@@ -566,7 +564,6 @@ export default function SirAssistant({
 
       renderer.render(scene, camera);
     };
-    raf = requestAnimationFrame(tick);
 
     // ---------- cleanup ----------
     return () => {
