@@ -117,7 +117,7 @@ export function ProductsShowcase() {
                     to={`/products/${product.id}`}
                     className="mt-5 inline-flex items-center justify-center gap-2 self-start rounded-full bg-gradient-to-br from-[#e86d22] to-[#ee8a52] px-6 py-3 text-sm font-bold text-[#10191f] no-underline transition hover:brightness-110"
                   >
-                    Visit Site <ArrowUpRight className="h-4 w-4" />
+                    Demo <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </div>
               </GlassCard>

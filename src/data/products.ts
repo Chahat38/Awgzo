@@ -22,6 +22,7 @@ export interface AwgzoProduct {
   description: string;
   icon: ProductIcon;
   url: string;
+  demoPath?: string;
   videoUrl?: string;
   poster?: string;
   pitch: ProductPitch;
@@ -35,6 +36,7 @@ export const AWGZO_PRODUCTS: AwgzoProduct[] = [
     description: "Interactive 3D and AR tourist guide for Lahore Fort and the Japanese heritage pavilion, with a speaking character that narrates every landmark.",
     icon: "compass",
     url: "https://artouristguide.vercel.app/",
+    demoPath: "/ar-tourist-guide/",
     pitch: {
       headline: "Walk through history. Hear it told.",
       intro: "The AR Tourist Guide turns a visit to Lahore Fort and the Japanese heritage pavilion into a story you can see and hear. A friendly speaking character walks beside you and narrates every landmark, in 3D and in AR, right from your phone.",

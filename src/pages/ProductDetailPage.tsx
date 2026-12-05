@@ -43,6 +43,8 @@ export default function ProductDetailPage() {
   const next = AWGZO_PRODUCTS[(index + 1) % AWGZO_PRODUCTS.length];
   const Icon = ICONS[product.icon];
   const { pitch } = product;
+  const demoHref = product.demoPath ?? product.url;
+  const demoIsInternal = Boolean(product.demoPath);
 
   return (
     <>
@@ -182,12 +184,13 @@ export default function ProductDetailPage() {
                   <Mail className="h-4 w-4" /> Contact Us
                 </Link>
                 <a
-                  href={product.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={demoHref}
+                  {...(demoIsInternal
+                    ? {}
+                    : { target: '_blank', rel: 'noopener noreferrer' })}
                   className="inline-flex items-center gap-2 rounded-full bg-[#e86d22] px-6 py-3 text-sm font-bold text-[#10191f] transition hover:bg-[#ee8a52]"
                 >
-                  Visit Site <ExternalLink className="h-4 w-4" />
+                  Demo {demoIsInternal ? <ArrowRight className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />}
                 </a>
               </div>
             </div>
