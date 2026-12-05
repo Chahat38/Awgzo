@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
+/* Static demos hosted under public/ ship their own compiled CSS. Keep their
+   class names out of the AWGZO Tailwind build. */
+@source not "../public";
+
 /* AWGZO brand palette: Tailwind white/black utilities use the brand colors */
 @theme {
   --color-white: #f7f8f7;

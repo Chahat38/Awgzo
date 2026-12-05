@@ -289,6 +289,7 @@ export const AWGZO_PRODUCTS: AwgzoProduct[] = [
     description: "Interactive AR chemistry lab where you can explore experiments and reactions in an immersive learning experience.",
     icon: "flask",
     url: "https://lab-tan-beta.vercel.app/",
+    demoPath: "/ar-chemist-lab/",
     videoUrl: "/videos/ar-chemist-lab.mp4",
     pitch: {
       headline: "A full chemistry lab. No chemicals, no risk.",
