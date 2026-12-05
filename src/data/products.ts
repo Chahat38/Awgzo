@@ -226,6 +226,7 @@ export const AWGZO_PRODUCTS: AwgzoProduct[] = [
     description: "Surface-tracked AR bowling game that turns any table into a playable lane. Open it on your phone and start rolling.",
     icon: "game",
     url: "https://bowling-ar.vercel.app/",
+    demoPath: "/ar-bowling-game/",
     pitch: {
       headline: "Turn any table into a bowling lane.",
       intro: "The AR Bowling Game uses your phone camera to find a flat surface and rolls out a full bowling lane on top of it. Open the link, point at a table and start bowling.",
