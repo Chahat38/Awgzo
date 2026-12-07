@@ -100,6 +100,7 @@ export const AWGZO_PRODUCTS: AwgzoProduct[] = [
     description: "Try earrings, necklaces, hairbands, hair clips and hijabs live with your camera or a photo. Every piece follows your face in real time.",
     icon: "face",
     url: "https://liveweb-tan.vercel.app",
+    demoPath: "/tryon-face/",
     pitch: {
       headline: "See it on you before it reaches your cart.",
       intro: "Virtual Try-On for Face lets shoppers try earrings, necklaces, hairbands, hair clips and hijabs using their own camera or a photo. Each piece sits on the face and follows every movement in real time.",
