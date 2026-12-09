@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { RealityLab } from '../sections/RealityLab/RealityLab';
 import { ProductsShowcase } from '../sections/Products/ProductsShowcase';
 import { FooterSlot } from '../components/slots/TeammateSlots';
@@ -19,14 +18,6 @@ export default function ProductsPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Products | WebXR Reality Lab | AWGZO</title>
-        <meta
-          name="description"
-          content="Try the AWGZO WebXR Reality Lab and explore our AR products: AR tourist guide, virtual try-on for face and hands, and an AR bowling game."
-        />
-        <link rel="canonical" href="https://awgzo.com/products" />
-      </Helmet>
 
       <main className="pt-6">
         <RealityLab />

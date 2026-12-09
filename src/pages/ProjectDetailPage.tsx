@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { ArrowLeft, ArrowRight, Compass, Layers } from 'lucide-react';
 import { AWGZO_PROJECTS } from '../data/projects';
 import { useReality } from '../context/RealityContext';
@@ -8,6 +7,7 @@ import { GlassCard, MagneticCta } from '../components/ui/Glass';
 import { SmartImage } from '../components/common/SmartImage';
 import { PanoViewport } from '../components/xr/PanoViewer';
 import { FooterSlot } from '../components/slots/TeammateSlots';
+import { Seo } from '../components/seo/Seo';
 
 const PROJECT_META: Record<string, { title: string; description: string }> = {
   '3d-ar-ecommerce': {
@@ -67,42 +67,13 @@ export default function ProjectDetailPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{meta?.title ?? `${project.title} | AWGZO`}</title>
-        <meta name="description" content={meta?.description ?? project.shortDescription} />
-        <link rel="canonical" href={`https://awgzo.com/work/${project.slug}`} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://awgzo.com/work/${project.slug}`} />
-        <meta property="og:title" content={meta?.title ?? `${project.title} | AWGZO`} />
-        <meta
-          property="og:description"
-          content={meta?.description ?? project.shortDescription}
-        />
-        <meta
-          property="og:image"
-          content={
-            project.poster.startsWith('http')
-              ? project.poster
-              : 'https://awgzo.com/wp-content/uploads/2025/04/Awgzo-logo-3-e1743884108133.webp'
-          }
-        />
-        <meta property="og:image:alt" content={project.altText} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={meta?.title ?? `${project.title} | AWGZO`} />
-        <meta
-          name="twitter:description"
-          content={meta?.description ?? project.shortDescription}
-        />
-        <meta
-          name="twitter:image"
-          content={
-            project.poster.startsWith('http')
-              ? project.poster
-              : 'https://awgzo.com/wp-content/uploads/2025/04/Awgzo-logo-3-e1743884108133.webp'
-          }
-        />
-        <meta name="twitter:image:alt" content={project.altText} />
-      </Helmet>
+      <Seo
+        title={meta?.title ?? `${project.title} | AWGZO`}
+        description={meta?.description ?? project.shortDescription}
+        path={`/work/${project.slug}`}
+        type="article"
+        imageAlt={project.altText}
+      />
 
       <main className="relative z-10 min-h-screen pt-28 pb-20">
         <div className="mx-auto max-w-[1200px] px-6 lg:px-12">

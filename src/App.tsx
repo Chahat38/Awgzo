@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { RealityProvider, useReality } from './context/RealityContext';
 import { BrandedLoader } from './components/common/BrandedLoader';
 import { RealityCursor } from './components/ui/RealityCursor';
 import { Navbar } from './sections/Navbar/Navbar';
 import { Chatbot } from './sections/Chatbot/Chatbot';
+import { Seo } from './components/seo/Seo';
+import { seoForPath } from './data/seo';
 
 const PersistentCanvas = lazy(() => import('./components/canvas/PersistentCanvas'));
 const WebXROverlay = lazy(() => import('./components/xr/WebXROverlay'));
@@ -20,6 +22,21 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 const PreviewPage = lazy(() => import('./pages/PreviewPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+
+/** Complete head tags for the static routes; dynamic pages set their own. */
+function RouteSeo() {
+  const { pathname } = useLocation();
+  const entry = seoForPath(pathname);
+  if (!entry) return null;
+  return (
+    <Seo
+      title={entry.title}
+      description={entry.description}
+      path={entry.path}
+    />
+  );
+}
 
 function AppShell() {
   const location = useLocation();
@@ -122,6 +139,7 @@ function AppShell() {
       )}
 
       <Navbar />
+      <RouteSeo />
 
       <Suspense
         fallback={
@@ -139,7 +157,7 @@ function AppShell() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/work/:slug" element={<ProjectDetailPage />} />
           <Route path="/preview" element={<PreviewPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
 

@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Achievements, MissionVision, TeamMission } from '../sections/About/AboutSections';
 import { Team } from '../sections/Team/Team';
 import { ClientOnboarding } from '../sections/ClientOnboarding/ClientOnboarding';
@@ -20,14 +19,6 @@ export default function AboutPage() {
 
   return (
     <>
-      <Helmet>
-        <title>About AWGZO | Mission, Vision & Team</title>
-        <meta
-          name="description"
-          content="About AWGZO, an AR VR XR agency: our mission and vision, team mission, achievements and the team behind the work."
-        />
-        <link rel="canonical" href="https://awgzo.com/about" />
-      </Helmet>
 
       <main>
         <MissionVision />

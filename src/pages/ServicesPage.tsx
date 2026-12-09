@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { ServicesSlot, FooterSlot } from '../components/slots/TeammateSlots';
 import { ClientOnboarding } from '../sections/ClientOnboarding/ClientOnboarding';
 import { PortfolioShowcase } from '../sections/Portfolio/PortfolioShowcase';
@@ -19,14 +18,6 @@ export default function ServicesPage() {
 
   return (
     <>
-      <Helmet>
-        <title>AR VR XR Services | AWGZO</title>
-        <meta
-          name="description"
-          content="AWGZO services: AR development, VR experiences, WebXR, TikTok effects, marketing, websites, software and consulting."
-        />
-        <link rel="canonical" href="https://awgzo.com/services" />
-      </Helmet>
 
       <main>
         <ServicesSlot />

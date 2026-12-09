@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -17,6 +16,7 @@ import {
 import { AWGZO_PRODUCTS, type ProductIcon } from '../data/products';
 import { GlassCard } from '../components/ui/Glass';
 import { FooterSlot } from '../components/slots/TeammateSlots';
+import { Seo } from '../components/seo/Seo';
 
 const ICONS: Record<ProductIcon, typeof Compass> = {
   compass: Compass,
@@ -48,11 +48,12 @@ export default function ProductDetailPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{product.name} | AWGZO Products</title>
-        <meta name="description" content={pitch.intro} />
-        <link rel="canonical" href={`https://awgzo.com/products/${product.id}`} />
-      </Helmet>
+      <Seo
+        title={`${product.name} | AWGZO Products`}
+        description={pitch.intro}
+        path={`/products/${product.id}`}
+        type="article"
+      />
 
       <main className="pt-6">
         <div className="mx-auto w-full max-w-[1200px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12">

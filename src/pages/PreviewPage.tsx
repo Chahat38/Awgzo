@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { ArrowUpRight, CheckCircle2, Glasses, Layers } from 'lucide-react';
 import { useReality } from '../context/RealityContext';
 import { GlassCard, MagneticCta } from '../components/ui/Glass';
 import { getTeamMembers } from '../data/team';
+import { Seo } from '../components/seo/Seo';
 
 const BASE_SECTIONS = [
   { id: 'hero', label: '01 · Hero', owner: 'Part A' },
@@ -50,9 +50,12 @@ export default function PreviewPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Section Preview | AWGZO</title>
-      </Helmet>
+      <Seo
+        title="Section Preview | AWGZO"
+        description="Internal AWGZO section inspector for previewing homepage sections and XR capabilities."
+        path="/preview"
+        robots="noindex, nofollow"
+      />
 
       <main className="relative z-10 min-h-screen pt-28 pb-20">
         <div className="mx-auto max-w-[1200px] px-6 lg:px-12">
