@@ -130,9 +130,14 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath, { index: false }));
-    app.get('*', (_req, res) => {
+    app.use(express.static(distPath, { index: 'index.html' }));
+    // Client-only route.
+    app.get('/preview', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
+    });
+    // Real 404 status for anything without a pre-rendered file.
+    app.use((_req, res) => {
+      res.status(404).sendFile(path.join(distPath, '404.html'));
     });
   }
 

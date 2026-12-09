@@ -1,0 +1,72 @@
+# AWGZO - Apache config (Hostinger / production)
+# Deployed as /public_html/.htaccess together with the Vite `dist` build.
+
+Options -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Canonical host: www.awgzo.com -> awgzo.com (301)
+  RewriteCond %{HTTP_HOST} ^www\.awgzo\.com$ [NC]
+  RewriteRule ^(.*)$ https://awgzo.com/$1 [L,R=301]
+
+  # 2. Force HTTPS (Hostinger terminates TLS, so check the proxy header too).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://awgzo.com%{REQUEST_URI} [L,R=301]
+
+  # 3. Legacy WordPress entry points -> current routes (301)
+  RewriteRule ^index\.php$ / [L,R=301]
+  RewriteRule ^home/?$ / [L,R=301,NC]
+  RewriteRule ^about-us/?$ /about [L,R=301,NC]
+  RewriteRule ^contact-us/?$ /contact [L,R=301,NC]
+  RewriteRule ^services-2/?$ /services [L,R=301,NC]
+  # TODO(seo): append the full legacy URL list from Search Console once supplied.
+
+  # 4. Legacy `?section=` links are handled by the SPA (history.replaceState).
+  #    No catch-all rewrite: pre-rendered routes exist as real files, and any
+  #    unknown path must return a real 404 instead of a 200 homepage.
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(self), microphone=(self), geolocation=(self)"
+  # Never emit a global noindex on production.
+  Header always unset X-Robots-Tag
+</IfModule>
+
+# Correct MIME types for the 3D / WebXR demos
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
+  AddType text/javascript .mjs
+  AddType model/gltf-binary .glb
+  AddType model/gltf+json .gltf
+  AddType audio/mpeg .mp3
+  AddType image/webp .webp
+  AddType video/mp4 .mp4
+</IfModule>
+
+# Caching: hashed assets are immutable, HTML must always revalidate.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|mjs|css|woff2?|webp|png|jpe?g|svg|ico|glb|gltf|wasm|mp3|mp4)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml image/svg+xml application/wasm
+</IfModule>
+
+# Do not expose directory listings anywhere in the deployment.
+Options -Indexes

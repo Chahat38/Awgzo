@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Internal tools and the branded 404 page never need to be indexed.
+Disallow: /preview
+Disallow: /404.html
+
 Sitemap: https://awgzo.com/sitemap.xml
