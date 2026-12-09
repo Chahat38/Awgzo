@@ -72,7 +72,7 @@ function AppShell() {
       const id = link?.getAttribute('href')?.slice(1);
       if (!link || !id || document.getElementById(id)) return;
       e.preventDefault();
-      navigate(PAGE_FOR[id] ?? `/?section=${id}`);
+      navigate(PAGE_FOR[id] ?? `/#${id}`);
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);

@@ -36,7 +36,7 @@ export function Navbar() {
       return;
     }
     if (location.pathname !== '/') {
-      navigate(`/?section=${targetId}`);
+      navigate(`/#${targetId}`);
       return;
     }
     scrollToSection(targetId);

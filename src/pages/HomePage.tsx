@@ -17,11 +17,19 @@ export default function HomePage({ loaderDone = true }: { loaderDone?: boolean }
   const location = useLocation();
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
     const params = new URLSearchParams(location.search);
-    const target = params.get('section');
+    const legacyTarget = params.get('section');
+    const hashTarget = location.hash.replace(/^#/, '');
+    const target = hashTarget || legacyTarget;
     if (!target || !loaderDone) return;
+    // Keep old `/?section=` links working, then rewrite the address bar to the
+    // clean hash URL (`/#team`) without adding a history entry.
+    if (legacyTarget && !hashTarget) {
+      window.history.replaceState(window.history.state, '', `/#${legacyTarget}`);
+    }
     return scrollToSectionWhenReady(target);
-  }, [location.search, loaderDone]);
+  }, [location.search, location.hash, loaderDone]);
 
   return (
     <>

@@ -75,7 +75,7 @@ export default function PreviewPage() {
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3">
-                <MagneticCta variant="orange" onClick={() => navigate('/?section=reality-lab')}>
+                <MagneticCta variant="orange" onClick={() => navigate('/#reality-lab')}>
                   <Layers className="h-4 w-4" /> Open AR Lab
                 </MagneticCta>
                 <MagneticCta variant="glass" onClick={() => setVrOverlayOpen(true)}>
@@ -117,7 +117,7 @@ export default function PreviewPage() {
                   <button
                     key={s.id}
                     type="button"
-                    onClick={() => navigate(`/?section=${s.id}`)}
+                    onClick={() => navigate(`/#${s.id}`)}
                     className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-left text-xs transition hover:border-[#e86d22]/60 hover:bg-white/[0.07] cursor-pointer"
                   >
                     <span className="font-medium text-white">{s.label}</span>
