@@ -143,7 +143,7 @@ const RECOGNISED_BY = [
   'MIT Reality Hack',
   'Ignite National Technology Fund',
   'XR Creator Con',
-  'KUST Incubation Centre Kohat',
+  'KUST Incubation Centre',
   'KPITB',
   'PITB',
 ];

@@ -4,7 +4,7 @@ import { useReality } from '../../context/RealityContext';
 
 /* "Meet the AR VR XR Team" - 2s AR Scanner Warp scroll animation. Used on Home and About. */
 const CSS = `
-/* ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ AWGZO TEAM ┬╖ AR SCANNER WARP (2s) ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ */
+/* AWGZO TEAM - AR SCANNER WARP (2s) */
 .awz-warp{--o:#e86d22;--o2:#ff9a55;--ar:232,109,34;--ink:#f7f8f7;--mute:#a7afb3;position:relative;background:#080808;color:var(--ink);font-family:var(--font-sans);padding:0 0 80px;overflow:hidden}
 .awz-warp *{box-sizing:border-box}
 .awz-warp .intro{padding:clamp(70px,11vh,110px) 6vw 0;text-align:center}
@@ -419,11 +419,11 @@ export function Team() {
       <div className="awz-bar" ref={barRef} aria-hidden="true" />
 
       <div className="intro">
-        <span className="kick">04 ┬╖ The crew / no superheroes</span>
+        <span className="kick">04 &middot; The crew / no superheroes</span>
         <h2>
           Meet the <em>AR VR XR</em> Team
         </h2>
-        <p>Eight specialists, one studio. Scroll ΓÇö the crew warps in through the scanner tunnel and locks on one by one.</p>
+        <p>Eight specialists, one studio. Scroll &mdash; the crew warps in through the scanner tunnel and locks on one by one.</p>
       </div>
 
       <div className="awz-spacer" ref={spacerRef} aria-hidden="true" />
