@@ -4,7 +4,7 @@ import { Calendar, Menu, X } from 'lucide-react';
 import { AwgzoLogo } from '../../components/common/AwgzoLogo';
 import { AWGZO_SITE } from '../../data/site';
 import { useReality, type ActiveSectionId } from '../../context/RealityContext';
-import { scrollToSection } from '../../lib/scroll';
+import { scrollToSection } from '../../lib/scrollCore';
 
 const NAV_ITEMS: { label: string; target: string; section?: ActiveSectionId; path?: string }[] = [
   { label: 'Home', target: 'hero', section: 'hero' },

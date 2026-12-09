@@ -1,30 +1,27 @@
 import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
-import { createBrandModel } from '../../lib/brandModel';
 import {
   ASSISTANT_SECTIONS,
   EXPLAIN_SECONDS,
   MAX_AUDIO_SECONDS,
 } from '../../data/assistantScripts';
-import { scrollToSection } from '../../lib/scroll';
+import { scrollToSection } from '../../lib/scrollCore';
 
 /**
- * Drop-in 3D brand mark with voice (awgzo_logo.glb).
+ * Voice guide for the site (no 3D / no WebGL).
  *
- * - Adds one small "i" info button only to the Hero section (the only section listed in
- *   assistantScripts.ts). Cards and other sections have no recording button.
- * - The assistant lives permanently (on every page) in a small "XR / VR" box in the bottom-left corner and
- *   only tilts a few degrees inside that box. It never spins 360 degrees.
- * - Click "i": the page scrolls to that section and the recording plays (the box glows while
- *   it talks). Click again to stop.
- * - When the Home page opens, the Hero recording starts by itself. Browsers can block sound before
- *   the visitor has touched the page; then it starts on the very first click / tap / key press.
- * - Voice: /audio/<id>.mp3 (ElevenLabs) plays to its end; if missing, browser voice reads the script.
+ * - Adds one small "i" info button to every section listed in assistantScripts.ts.
+ * - Click "i": the page scrolls to that section and the recording plays.
+ *   Click again to stop.
+ * - When the Home page opens, the Hero recording starts by itself. Browsers can
+ *   block sound before the visitor has touched the page; then it starts on the
+ *   very first click / tap / key press.
+ * - Voice: /audio/<id>.mp3 plays to its end; if missing, the browser voice reads
+ *   the script.
+ *
+ * The old floating 3D brand model (three.js + GLB) was removed sitewide, so this
+ * component no longer creates a canvas, a renderer or an animation loop.
  */
 
-const ACCENT = 0xe86d22;
-/** Set to Math.PI if the model appears to face away from the screen. */
-const FRONT_YAW = 0;
 const WORDS_PER_SEC = 2.6;
 const STYLE_ID = 'awgzo-assistant-style';
 
@@ -50,31 +47,6 @@ const CSS = `
 @media (max-width:640px){
   .awgzo-assist-btn:not(.awgzo-assist-btn--card){top:84px;right:10px;width:28px;height:28px}
 }
-.awgzo-assist-box{position:fixed;left:24px;bottom:16px;z-index:55;pointer-events:none}
-.awgzo-assist-box::before{
-  content:"";position:absolute;left:-12px;bottom:-12px;width:30px;height:30px;
-  border-left:1px solid rgba(232,109,34,.55);border-bottom:1px solid rgba(232,109,34,.55);
-}
-.awgzo-assist-frame{
-  position:relative;width:100%;height:100%;overflow:hidden;border-radius:22px;
-  border:1px solid rgba(232,109,34,.6);
-  background:radial-gradient(120% 90% at 50% 30%,rgba(232,109,34,.16),rgba(16,25,31,.94) 70%),#10191f;
-  box-shadow:0 10px 30px rgba(16,25,31,.55);
-  transition:box-shadow .3s ease,border-color .3s ease;
-}
-.awgzo-assist-box.is-speaking .awgzo-assist-frame{
-  border-color:#e86d22;box-shadow:0 0 0 3px rgba(232,109,34,.2),0 0 26px rgba(232,109,34,.4);
-}
-.awgzo-assist-label{
-  position:absolute;left:0;right:0;bottom:9px;text-align:center;
-  font:600 10px/1 ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace;
-  letter-spacing:.28em;text-indent:.28em;color:#e86d22;
-}
-@media (max-width:640px){
-  .awgzo-assist-box{left:16px;bottom:12px}
-  .awgzo-assist-frame{border-radius:18px}
-  .awgzo-assist-label{font-size:8px;bottom:7px}
-}
 `;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -98,121 +70,20 @@ export default function SirAssistant({
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // ---------- renderer ----------
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
-      return; // WebGL unavailable: skip the assistant, site stays untouched
-    }
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 640 ? 1.5 : 2));
-    const canvas = renderer.domElement;
-    canvas.setAttribute('aria-hidden', 'true');
-    canvas.addEventListener('webglcontextlost', (event) => event.preventDefault());
-    canvas.style.cssText = 'display:block;opacity:0;transition:opacity .6s ease;';
-
-    // fixed box in the bottom-left corner: [canvas + "XR / VR" label]
-    const box = document.createElement('div');
-    box.className = 'awgzo-assist-box';
-    box.setAttribute('aria-hidden', 'true');
-    box.style.display = 'none';
-    const frame = document.createElement('div');
-    frame.className = 'awgzo-assist-frame';
-    const label = document.createElement('span');
-    label.className = 'awgzo-assist-label';
-    label.textContent = 'XR / VR';
-    frame.append(canvas, label);
-    box.appendChild(frame);
-    // Floating 3D model box intentionally not mounted (removed from the page).
-
     const style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = CSS;
     document.head.appendChild(style);
 
-    // ---------- scene ----------
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.z = 10;
-
-    scene.add(new THREE.HemisphereLight(0xf7f8f7, 0x4b5563, 1.9));
-    const key = new THREE.DirectionalLight(0xf7f8f7, 2.8);
-    key.position.set(4, 7, 8);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(ACCENT, 1.6);
-    rim.position.set(-6, 3, -4);
-    scene.add(rim);
-
-    const bot = new THREE.Group();
-    const body = new THREE.Group();
-    bot.add(body);
-    bot.visible = false;
-    scene.add(bot);
-
-    let loaded = false;
     let disposed = false;
-
-    const loadModel = (attempt: number) => {
-      createBrandModel()
-        .then((model) => {
-          if (disposed) return;
-          const box = new THREE.Box3().setFromObject(model);
-          const size = box.getSize(new THREE.Vector3());
-          const center = box.getCenter(new THREE.Vector3());
-          model.position.sub(center); // centre on origin
-
-          // normalise to height 1 so on-screen size is easy to control
-          const holder = new THREE.Group();
-          holder.add(model);
-          holder.scale.setScalar(1 / Math.max(size.y, 0.0001));
-          model.traverse((o) => {
-            o.frustumCulled = false;
-          });
-          body.add(holder);
-          loaded = true;
-          bot.visible = true;
-          layout(true);
-          canvas.style.opacity = '1';
-        })
-        .catch(() => {
-          // slow phone / flaky network: try again a couple of times before giving up
-          if (!disposed && attempt < 3) window.setTimeout(() => loadModel(attempt + 1), 1500 * attempt);
-        });
-    };
-
-    // ---------- layout: the assistant lives in a fixed box in the bottom-left corner ----------
-    const visH = 2 * 10 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-
-    function layout(_snap = false) {
-      void _snap;
-      const vw = document.documentElement.clientWidth || window.innerWidth;
-      const size = vw < 640 ? 88 : 124;
-      box.style.width = `${size}px`;
-      box.style.height = `${size}px`;
-      renderer.setSize(size, size);
-      camera.aspect = 1;
-      camera.updateProjectionMatrix();
-      // the model is normalised to height 1: fill ~70% of the box and leave room for the label underneath
-      bot.scale.setScalar(visH * 0.7);
-      bot.position.set(0, visH * 0.09, 0);
-    }
-    layout(true);
 
     // ---------- audio / voice ----------
     let audioCtx: AudioContext | null = null;
-    let analyser: AnalyserNode | null = null;
-    let freqBins: Uint8Array<ArrayBuffer> | null = null;
     let currentAudio: HTMLAudioElement | null = null;
     let speaking = false;
     let session = 0;
     let activeId: string | null = null;
     let activeBtn: HTMLElement | null = null;
-    let pending: { id: string; token: number; since: number } | null = null;
     let startTimer: number | undefined;
     let endTimer: number | undefined;
 
@@ -249,19 +120,16 @@ export default function SirAssistant({
       } catch {
         /* ignore */
       }
-      analyser = null;
-      freqBins = null;
       speaking = false;
       activeId = null;
       activeBtn = null;
-      pending = null;
       setPressed(null);
     };
 
     const speakFallback = (text: string, token: number) => {
       const synth = window.speechSynthesis;
       if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
-        speaking = true; // still animate for the window
+        speaking = true; // still mark playing for logic that depends on it
         return;
       }
       synth.cancel();
@@ -365,8 +233,6 @@ export default function SirAssistant({
           currentAudio.pause();
           currentAudio = null;
         }
-        analyser = null;
-        freqBins = null;
         armEnd(token, EXPLAIN_SECONDS * 1000);
         speakFallback(cfg.script, token);
       };
@@ -382,22 +248,6 @@ export default function SirAssistant({
         if (token === session && !fellBack) stop();
       });
 
-      try {
-        // automatic start: only route through the analyser when audio is already unlocked, otherwise it would stay silent
-        if (audioCtx && (!auto || audioCtx.state === 'running')) {
-          const src = audioCtx.createMediaElementSource(audio);
-          const an = audioCtx.createAnalyser();
-          an.fftSize = 64;
-          src.connect(an);
-          an.connect(audioCtx.destination);
-          analyser = an;
-          freqBins = new Uint8Array(new ArrayBuffer(an.frequencyBinCount));
-        }
-      } catch {
-        analyser = null;
-        freqBins = null;
-      }
-
       audio.play().catch(() => {
         if (!auto) {
           fallback();
@@ -411,8 +261,6 @@ export default function SirAssistant({
     };
 
     // ---------- info buttons ----------
-    let hasTargets = false;
-
     /** Click handler shared by every info button. */
     const trigger = (btn: HTMLElement, sectionId: string, kind: 'section' | 'card', resolve?: () => string | null) => {
       const id = resolve ? resolve() : (btn.dataset.assistantId ?? null);
@@ -430,7 +278,6 @@ export default function SirAssistant({
       setPressed(btn);
       const token = session;
       if (kind === 'section') scrollToSection(sectionId);
-      // the assistant stays in its corner box: the recording simply starts
       begin(id, token);
     };
 
@@ -465,18 +312,14 @@ export default function SirAssistant({
       !!host && !!host.querySelector(':scope > [data-assistant-trigger]');
 
     const inject = () => {
-      let found = 0;
       for (const s of ASSISTANT_SECTIONS) {
         const el = document.getElementById(s.id);
         if (!el) continue;
-        found += 1;
         if (hasBtn(el)) continue;
         addButton(el, s.id, 'section', { id: s.id });
       }
-      hasTargets = found > 0;
-      // the assistant box is shown on every page, even where no "i" button exists
-      box.style.display = 'none';
-      if (!hasTargets && activeId) stop();
+      // stop if the section that owned the active button has gone away
+      if (activeId && activeBtn && !activeBtn.isConnected) stop();
     };
 
     let injectQueued = false;
@@ -493,95 +336,15 @@ export default function SirAssistant({
     mo.observe(document.body, { childList: true, subtree: true });
     runAuto(); // no-op until the loader is done (see the `ready` prop)
 
-    const onResize = () => {
-      layout();
-    };
-    window.addEventListener('resize', onResize);
-    window.addEventListener('orientationchange', onResize);
-
-    // ---------- animation ----------
-    let raf = 0;
-    let last = performance.now();
-    let level = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    const onPointerMove = (event: PointerEvent) => {
-      pointerX = THREE.MathUtils.clamp(
-        (event.clientX / Math.max(1, window.innerWidth)) * 2 - 1,
-        -1,
-        1
-      );
-      pointerY = THREE.MathUtils.clamp(
-        (event.clientY / Math.max(1, window.innerHeight)) * 2 - 1,
-        -1,
-        1
-      );
-    };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-
-    const tick = (now: number) => {
-        const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      const t = now / 1000;
-
-      if (!loaded) return;
-      if (box.style.display === 'none') box.style.display = 'block';
-      if (activeId && activeBtn && !activeBtn.isConnected) stop();
-
-      // speaking level (real audio if available, otherwise a synthetic pulse)
-      let target = 0;
-      if (speaking) {
-        if (analyser && freqBins) {
-          analyser.getByteFrequencyData(freqBins);
-          let sum = 0;
-          const n = Math.min(20, freqBins.length);
-          for (let i = 1; i < n; i++) sum += freqBins[i];
-          target = clamp(sum / (n * 130), 0, 1);
-        } else {
-          target = 0.45 + 0.4 * Math.abs(Math.sin(t * 9) * Math.sin(t * 4.1));
-        }
-      }
-      level = THREE.MathUtils.damp(level, target, 14, dt);
-
-      const motion = reduced ? 0.3 : 1;
-      body.position.y = Math.sin(t * 2.2) * 0.012 * motion;
-      // Fixed front-facing logo: only a small cursor-driven tilt, never a full spin.
-      const maxTilt = reduced ? 0.03 : 0.14; // ~8 degrees max
-      body.rotation.y = THREE.MathUtils.damp(
-        body.rotation.y,
-        FRONT_YAW + pointerX * maxTilt,
-        5,
-        dt
-      );
-      body.rotation.x = THREE.MathUtils.damp(
-        body.rotation.x,
-        -pointerY * maxTilt * 0.6,
-        5,
-        dt
-      );
-      box.classList.toggle('is-speaking', speaking);
-      body.scale.set(1 - level * 0.012, 1 + level * 0.03 * motion, 1 - level * 0.012);
-
-      renderer.render(scene, camera);
-    };
-
     // ---------- cleanup ----------
     return () => {
       disposed = true;
       autoRef.current = null;
       disarmGesture();
-      cancelAnimationFrame(raf);
       mo.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('orientationchange', onResize);
       stop();
       document.querySelectorAll('[data-assistant-trigger]').forEach((b) => b.remove());
       style.remove();
-      // The logo geometry/material are shared with the footer through the
-      // cached model, so they are intentionally not disposed here.
-      renderer.dispose();
-      box.remove();
       void audioCtx?.close();
     };
   }, []);

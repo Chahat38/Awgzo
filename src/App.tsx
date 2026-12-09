@@ -6,7 +6,6 @@ import { BrandedLoader } from './components/common/BrandedLoader';
 import { RealityCursor } from './components/ui/RealityCursor';
 import { Navbar } from './sections/Navbar/Navbar';
 import { Chatbot } from './sections/Chatbot/Chatbot';
-import { initSmoothScroll } from './lib/scroll';
 
 const PersistentCanvas = lazy(() => import('./components/canvas/PersistentCanvas'));
 const WebXROverlay = lazy(() => import('./components/xr/WebXROverlay'));
@@ -80,10 +79,8 @@ function AppShell() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const cleanup = initSmoothScroll(({ progress, velocity }) => {
-      sceneStateRef.current.scrollProgress = progress;
-      sceneStateRef.current.scrollVelocity = velocity;
-    });
+    let cancelled = false;
+    let cleanupScroll: (() => void) | null = null;
 
     const onPointer = (e: PointerEvent) => {
       sceneStateRef.current.pointerX = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
@@ -91,9 +88,24 @@ function AppShell() {
     };
     window.addEventListener('pointermove', onPointer, { passive: true });
 
+    // GSAP + Lenis are a distinct chunk: load them after the first paint so the
+    // entry bundle stays light, then take over smooth scrolling.
+    void import('./lib/scroll')
+      .then(({ initSmoothScroll }) => {
+        if (cancelled) return;
+        cleanupScroll = initSmoothScroll(({ progress, velocity }) => {
+          sceneStateRef.current.scrollProgress = progress;
+          sceneStateRef.current.scrollVelocity = velocity;
+        });
+      })
+      .catch(() => {
+        /* native scrolling remains available */
+      });
+
     return () => {
+      cancelled = true;
       window.removeEventListener('pointermove', onPointer);
-      cleanup();
+      cleanupScroll?.();
     };
   }, [sceneStateRef]);
 

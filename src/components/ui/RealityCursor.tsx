@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { gsap } from '../../lib/scroll';
 import { useReality } from '../../context/RealityContext';
 
 export function RealityCursor() {
@@ -25,13 +24,10 @@ export function RealityCursor() {
     const el = cursorRef.current;
     if (!el) return;
 
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.16, ease: 'power3.out' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.16, ease: 'power3.out' });
-    let dwellTween: gsap.core.Tween | null = null;
+    el.style.willChange = 'transform';
 
     const onMove = (e: PointerEvent) => {
-      xTo(e.clientX);
-      yTo(e.clientY);
+      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
 
       const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
         '[data-cursor], a, button, input, select, textarea'
@@ -42,16 +38,9 @@ export function RealityCursor() {
       setLabel(customLabel);
       setInteractive((prev) => {
         if (prev !== isHovering && mode === 'VR' && progressCircleRef.current) {
-          dwellTween?.kill();
-          if (isHovering) {
-            dwellTween = gsap.fromTo(
-              progressCircleRef.current,
-              { strokeDashoffset: 113 },
-              { strokeDashoffset: 0, duration: 0.8, ease: 'linear' }
-            );
-          } else {
-            gsap.set(progressCircleRef.current, { strokeDashoffset: 113 });
-          }
+          const ring = progressCircleRef.current;
+          ring.style.transition = 'stroke-dashoffset 800ms linear';
+          ring.style.strokeDashoffset = isHovering ? '0' : '113';
         }
         return isHovering;
       });
@@ -59,8 +48,8 @@ export function RealityCursor() {
 
     window.addEventListener('pointermove', onMove, { passive: true });
     return () => {
-      dwellTween?.kill();
       window.removeEventListener('pointermove', onMove);
+      el.style.willChange = '';
     };
   }, [enabled, mode]);
 

@@ -3,8 +3,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Calendar, ChevronLeft, ChevronRight, Compass, Glasses, Mail, RotateCcw, X } from 'lucide-react';
 import { useReality } from '../../context/RealityContext';
+import { canRenderScene, createSceneController } from '../../lib/sceneBudget';
 import { AWGZO_SITE } from '../../data/site';
-import { scrollToSection } from '../../lib/scroll';
+import { scrollToSection } from '../../lib/scrollCore';
 import { GlassCard } from '../ui/Glass';
 
 export interface PanoHotspot {
@@ -283,6 +284,18 @@ export const PanoViewport = forwardRef<
     const ro = new ResizeObserver(resize);
     ro.observe(container);
 
+    // Only draw while the viewer is on screen and holds the GPU budget.
+    let visible = false;
+    const sceneCtl = createSceneController('pano');
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        visible = Boolean(entry?.isIntersecting);
+        sceneCtl.setVisible(visible);
+      },
+      { rootMargin: '120px' }
+    );
+    visibilityObserver.observe(container);
+
     const projVec = new THREE.Vector3();
     const camDir = new THREE.Vector3();
     const toTarget = new THREE.Vector3();
@@ -291,7 +304,7 @@ export const PanoViewport = forwardRef<
     const renderLoop = () => {
       if (!renderer || !container) return;
 
-      if (document.hidden) {
+      if (document.hidden || !visible || !canRenderScene('pano')) {
         raf = requestAnimationFrame(renderLoop);
         return;
       }
@@ -402,7 +415,9 @@ export const PanoViewport = forwardRef<
 
     return () => {
       disposed = true;
+      sceneCtl.release();
       cancelAnimationFrame(raf);
+      visibilityObserver.disconnect();
       ro.disconnect();
       controls.dispose();
       geometry.dispose();

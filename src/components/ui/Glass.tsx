@@ -6,7 +6,6 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from 'react';
-import { gsap } from '../../lib/scroll';
 
 export interface GlassCardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
@@ -38,27 +37,10 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function Gla
       return;
     }
 
-    const mxState = { val: 0 };
-    const myState = { val: 0 };
-    const setMx = gsap.quickTo(mxState, 'val', {
-      duration: 0.25,
-      ease: 'power2.out',
-      onUpdate: () => {
-        el.style.setProperty('--mx', `${mxState.val}px`);
-      },
-    });
-    const setMy = gsap.quickTo(myState, 'val', {
-      duration: 0.25,
-      ease: 'power2.out',
-      onUpdate: () => {
-        el.style.setProperty('--my', `${myState.val}px`);
-      },
-    });
-
     const onMove = (e: PointerEvent) => {
       const rect = el.getBoundingClientRect();
-      setMx(e.clientX - rect.left);
-      setMy(e.clientY - rect.top);
+      el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      el.style.setProperty('--my', `${e.clientY - rect.top}px`);
     };
 
     el.addEventListener('pointermove', onMove, { passive: true });
@@ -105,17 +87,16 @@ export function MagneticCta({
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.38, ease: 'power3.out' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.38, ease: 'power3.out' });
+    el.style.transition = 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1)';
 
     const onMove = (e: PointerEvent) => {
       const rect = el.getBoundingClientRect();
-      xTo((e.clientX - (rect.left + rect.width / 2)) * 0.16);
-      yTo((e.clientY - (rect.top + rect.height / 2)) * 0.16);
+      const x = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+      const y = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
+      el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
     };
     const onLeave = () => {
-      xTo(0);
-      yTo(0);
+      el.style.transform = 'translate3d(0, 0, 0)';
     };
 
     el.addEventListener('pointermove', onMove, { passive: true });
@@ -123,6 +104,8 @@ export function MagneticCta({
     return () => {
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerleave', onLeave);
+      el.style.transform = '';
+      el.style.transition = '';
     };
   }, []);
 

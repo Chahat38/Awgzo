@@ -1,6 +1,12 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import * as THREE from 'three';
 import { createBrandModel } from '../../lib/brandModel';
+import {
+  canRenderScene,
+  createSceneController,
+  prefersReducedMotion,
+  prefersSaveData,
+} from '../../lib/sceneBudget';
 
 /**
  * Footer atmosphere + 3D AWGZO logo.
@@ -20,6 +26,10 @@ export default function FooterScene({
     const el = sectionRef.current;
     const canvas = canvasRef.current;
     if (!el || !canvas) return;
+    // Data-saver visitors keep the lightweight CSS/logo fallback instead of a
+    // WebGL context.
+    if (prefersSaveData()) return;
+    const reduced = prefersReducedMotion();
 
     let disposed = false;
     let renderer: THREE.WebGLRenderer | null = null;
@@ -133,9 +143,11 @@ export default function FooterScene({
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
     let visible = true;
+    const sceneCtl = createSceneController('footer');
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
         visible = Boolean(entry?.isIntersecting);
+        sceneCtl.setVisible(visible);
       },
       { rootMargin: '120px' }
     );
@@ -145,27 +157,31 @@ export default function FooterScene({
     let lastFrame = performance.now();
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
-      if (!visible || !renderer) {
+      if (!visible || !renderer || document.hidden || !canRenderScene('footer')) {
         lastFrame = now;
         return;
       }
       const dt = Math.min((now - lastFrame) / 1000, 0.05);
       lastFrame = now;
 
-      const max = document.documentElement.scrollHeight - window.innerHeight || 1;
-      const pageProgress = window.scrollY / max;
-      camera.position.z += (6 - pageProgress * 38 - camera.position.z) * 0.08;
-      camera.position.x += (pointerX * 1.2 - camera.position.x) * 0.05;
-      camera.position.y += (-pointerY * 0.8 - camera.position.y) * 0.05;
-      particles.rotation.z += 0.0003;
+      if (!reduced) {
+        const max = document.documentElement.scrollHeight - window.innerHeight || 1;
+        const pageProgress = window.scrollY / max;
+        camera.position.z += (6 - pageProgress * 38 - camera.position.z) * 0.08;
+        camera.position.x += (pointerX * 1.2 - camera.position.x) * 0.05;
+        camera.position.y += (-pointerY * 0.8 - camera.position.y) * 0.05;
+        particles.rotation.z += 0.0003;
+      }
 
       renderer.setScissorTest(false);
       renderer.setViewport(0, 0, el.clientWidth, el.clientHeight);
       renderer.render(scene, camera);
 
       if (logoReady && logoViewport.width > 0 && logoViewport.height > 0) {
-        logoBot.rotation.y = THREE.MathUtils.damp(logoBot.rotation.y, pointerX * 0.28, 5, dt);
-        logoBot.rotation.x = THREE.MathUtils.damp(logoBot.rotation.x, -pointerY * 0.16, 5, dt);
+        if (!reduced) {
+          logoBot.rotation.y = THREE.MathUtils.damp(logoBot.rotation.y, pointerX * 0.28, 5, dt);
+          logoBot.rotation.x = THREE.MathUtils.damp(logoBot.rotation.x, -pointerY * 0.16, 5, dt);
+        }
         renderer.setScissorTest(true);
         renderer.setViewport(logoViewport.x, logoViewport.y, logoViewport.width, logoViewport.height);
         renderer.setScissor(logoViewport.x, logoViewport.y, logoViewport.width, logoViewport.height);
@@ -177,6 +193,7 @@ export default function FooterScene({
 
     return () => {
       disposed = true;
+      sceneCtl.release();
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);

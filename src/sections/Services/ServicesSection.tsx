@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useReality } from '../../context/RealityContext';
 import { gsap, registerMotionPlugins, ScrollTrigger } from '../../lib/scroll';
+import { canRenderScene, createSceneController, prefersSaveData } from '../../lib/sceneBudget';
 
 const SERVICES = [
   {
@@ -351,7 +352,7 @@ export function ServicesSection() {
       if (countRef.current) countRef.current.textContent = `${pad(activeIndex + 1)} / ${pad(SERVICES.length)}`;
     };
 
-    if (reducedMotion) {
+    if (reducedMotion || prefersSaveData()) {
       setTextProgress(0);
       return () => sectionObserver.disconnect();
     }
@@ -536,10 +537,12 @@ export function ServicesSection() {
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
-    let visible = true;
+    let visible = false;
+    const sceneCtl = createSceneController('services');
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
         visible = Boolean(entry?.isIntersecting);
+        sceneCtl.setVisible(visible);
       },
       { rootMargin: '120px' }
     );
@@ -549,7 +552,7 @@ export function ServicesSection() {
     let lastTime = 0;
     const render = (now: number) => {
       frame = requestAnimationFrame(render);
-      if (!visible) return;
+      if (!visible || !canRenderScene('services')) return;
       // phones: cap at ~30 fps
       if (isPhone && lastTime && now - lastTime < 32) return;
 
@@ -590,6 +593,7 @@ export function ServicesSection() {
     frame = requestAnimationFrame(render);
 
     return () => {
+      sceneCtl.release();
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', onResize);
       canvas?.removeEventListener('webglcontextlost', onContextLost);

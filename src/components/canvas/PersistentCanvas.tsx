@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { useReality } from '../../context/RealityContext';
+import { canRenderScene, createSceneController, prefersSaveData } from '../../lib/sceneBudget';
 
 function detectWebGLState(): { supported: boolean; isSoftwareGl: boolean } {
   if (typeof window === 'undefined') return { supported: false, isSoftwareGl: false };
@@ -62,6 +63,10 @@ export default function PersistentCanvas() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (prefersSaveData()) {
+      setFallbackActive(true);
+      return;
+    }
     const { supported, isSoftwareGl } = detectWebGLState();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!supported) {
@@ -160,7 +165,8 @@ export default function PersistentCanvas() {
       const dt = Math.min((now - lastTime) * 0.001, 0.05);
       lastTime = now;
 
-      if (document.hidden) {
+      if (document.hidden || !canRenderScene('persistent')) {
+        lastTime = now;
         raf = requestAnimationFrame(tick);
         return;
       }
@@ -186,9 +192,14 @@ export default function PersistentCanvas() {
       raf = requestAnimationFrame(tick);
     };
 
+    // The ambient canvas is the fallback scene: it yields the GPU to section
+    // scenes (services morph, footer logo, 360° viewer) while they are visible.
+    const sceneCtl = createSceneController('persistent');
+    sceneCtl.setVisible(true);
     raf = requestAnimationFrame(tick);
 
     return () => {
+      sceneCtl.release();
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
       envTarget.dispose();

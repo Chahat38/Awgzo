@@ -7,9 +7,9 @@ import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { CustomEase } from 'gsap/CustomEase';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import Lenis from 'lenis';
+import { setActiveLenis } from './scrollCore';
 
 let pluginsRegistered = false;
-let activeLenis: Lenis | null = null;
 
 export function registerMotionPlugins() {
   if (pluginsRegistered) return;
@@ -30,6 +30,12 @@ export function registerMotionPlugins() {
   pluginsRegistered = true;
 }
 
+/** Re-measure pinned ScrollTriggers after lazy content or navigation. */
+export function refreshMotion() {
+  registerMotionPlugins();
+  ScrollTrigger.refresh();
+}
+
 export function initSmoothScroll(
   onUpdate?: (metrics: { progress: number; velocity: number; scrollY: number }) => void
 ): () => void {
@@ -42,7 +48,7 @@ export function initSmoothScroll(
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
   });
 
-  activeLenis = lenis;
+  setActiveLenis(lenis);
 
   const onLenisScroll = (e: any) => {
     ScrollTrigger.update();
@@ -77,78 +83,13 @@ export function initSmoothScroll(
     gsap.ticker.remove(tick);
     lenis.off('scroll', onLenisScroll);
     lenis.destroy();
-    if (activeLenis === lenis) {
-      activeLenis = null;
-    }
+    setActiveLenis(null);
   };
 }
 
-export function scrollToSection(sectionId: string, immediate = false) {
-  const cleanId = sectionId.replace(/^#/, '');
-  const el = document.getElementById(cleanId);
-  if (!el) return;
-
-  if (activeLenis) {
-    activeLenis.scrollTo(el, {
-      offset: 0,
-      duration: immediate ? 0 : 1.1,
-      immediate,
-    });
-  } else {
-    el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth' });
-  }
-}
-
-/**
- * Cross-page section links: lazy sections, images and pinned ScrollTriggers can
- * move the target after the first jump. Keep re-aligning briefly so the link
- * always lands on the requested section instead of an old scroll position.
- */
-export function scrollToSectionWhenReady(sectionId: string, durationMs = 2200) {
-  const cleanId = sectionId.replace(/^#/, '');
-  let raf = 0;
-  let stopped = false;
-  const start = performance.now();
-
-  const stop = () => {
-    if (stopped) return;
-    stopped = true;
-    cancelAnimationFrame(raf);
-    window.removeEventListener('wheel', stop);
-    window.removeEventListener('touchstart', stop);
-    window.removeEventListener('keydown', stop);
-  };
-
-  window.addEventListener('wheel', stop, { passive: true });
-  window.addEventListener('touchstart', stop, { passive: true });
-  window.addEventListener('keydown', stop);
-  ScrollTrigger.refresh();
-
-  const align = () => {
-    if (stopped) return;
-    const el = document.getElementById(cleanId);
-    if (el && Math.abs(el.getBoundingClientRect().top) > 2) {
-      scrollToSection(cleanId, true);
-    }
-    if (performance.now() - start < durationMs) {
-      raf = requestAnimationFrame(align);
-    } else {
-      stop();
-    }
-  };
-
-  raf = requestAnimationFrame(align);
-  return stop;
-}
-
-export function scrollPageBy(deltaY: number) {
-  if (typeof window === 'undefined') return;
-  if (activeLenis) {
-    const nextY = Math.max(0, activeLenis.scroll + deltaY);
-    activeLenis.scrollTo(nextY, { immediate: true });
-  } else {
-    window.scrollBy({ top: deltaY, behavior: 'auto' });
-  }
-}
-
+export {
+  scrollToSection,
+  scrollToSectionWhenReady,
+  scrollPageBy,
+} from './scrollCore';
 export { gsap, ScrollTrigger, SplitText, Flip, Observer };
