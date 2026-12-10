@@ -31,3 +31,14 @@ Keep this file internal (not linked in the public UI). Replace or verify each it
 
 8. **Teammate Testimonials Fix (`src/components/slots/TeammateSlots.tsx` consumer)**
    - Ensure Part B Testimonials fixes `"There strong"` → `"Their strong"` when merged.
+
+9. **Official YouTube Channel (TODO)**
+   - `src/data/site.ts` and `index.html` JSON-LD previously pointed at a personal handle
+     (`@AhmedWaleed-qw3fg`). It was removed from the schema. Supply the official
+     `https://www.youtube.com/@...` channel and re-add it to `socials` + `sameAs`.
+
+10. **Legacy URL Redirect Map (TODO)**
+    - `public/.htaccess` / `vercel.json` currently redirect the known WordPress entry points
+      (`/index.php`, `/home`, `/about-us`, `/contact-us`, `/services-2`). Append the full list
+      of old URLs from Google Search Console once exported.
+

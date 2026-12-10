@@ -104,24 +104,26 @@ function headBlock(meta: PageMeta): string {
   const image = meta.image ?? DEFAULT_OG_IMAGE;
   const imageAlt = meta.imageAlt ?? OG_IMAGE_ALT;
   const tags = [
-    `<title data-static-seo="true">${esc(meta.title)}</title>`,
-    `<meta data-static-seo="true" name="description" content="${esc(meta.description)}" />`,
-    `<link data-static-seo="true" rel="canonical" href="${esc(url)}" />`,
-    `<meta data-static-seo="true" property="og:type" content="${meta.type ?? 'website'}" />`,
-    `<meta data-static-seo="true" property="og:site_name" content="AWGZO" />`,
-    `<meta data-static-seo="true" property="og:url" content="${esc(url)}" />`,
-    `<meta data-static-seo="true" property="og:title" content="${esc(meta.title)}" />`,
-    `<meta data-static-seo="true" property="og:description" content="${esc(meta.description)}" />`,
-    `<meta data-static-seo="true" property="og:image" content="${esc(image)}" />`,
-    `<meta data-static-seo="true" property="og:image:alt" content="${esc(imageAlt)}" />`,
-    `<meta data-static-seo="true" name="twitter:card" content="summary_large_image" />`,
-    `<meta data-static-seo="true" name="twitter:title" content="${esc(meta.title)}" />`,
-    `<meta data-static-seo="true" name="twitter:description" content="${esc(meta.description)}" />`,
-    `<meta data-static-seo="true" name="twitter:image" content="${esc(image)}" />`,
-    `<meta data-static-seo="true" name="twitter:image:alt" content="${esc(imageAlt)}" />`,
+    `<title>${esc(meta.title)}</title>`,
+    `<meta name="description" content="${esc(meta.description)}" />`,
+    `<link rel="canonical" href="${esc(url)}" />`,
+    `<meta property="og:type" content="${meta.type ?? 'website'}" />`,
+    `<meta property="og:site_name" content="AWGZO" />`,
+    `<meta property="og:url" content="${esc(url)}" />`,
+    `<meta property="og:title" content="${esc(meta.title)}" />`,
+    `<meta property="og:description" content="${esc(meta.description)}" />`,
+    `<meta property="og:image" content="${esc(image)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(imageAlt)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(meta.title)}" />`,
+    `<meta name="twitter:description" content="${esc(meta.description)}" />`,
+    `<meta name="twitter:image" content="${esc(image)}" />`,
+    `<meta name="twitter:image:alt" content="${esc(imageAlt)}" />`,
   ];
   if (meta.robots) {
-    tags.push(`<meta data-static-seo="true" name="robots" content="${esc(meta.robots)}" />`);
+    tags.push(`<meta name="robots" content="${esc(meta.robots)}" />`);
   }
   return `    ${tags.join('\n    ')}\n`;
 }

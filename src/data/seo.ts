@@ -9,10 +9,10 @@
 export const SITE_URL = 'https://awgzo.com';
 
 /**
- * Open Graph / Twitter image. PNG so social crawlers always accept it.
- * TODO(brand): replace with a dedicated 1200×630 branded OG image.
+ * Open Graph / Twitter image. 1200×630 branded PNG so social crawlers always
+ * accept it (see public/og-awgzo.png).
  */
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/favicon-512.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-awgzo.png`;
 export const OG_IMAGE_ALT = 'AWGZO — AR VR XR agency';
 
 export interface SeoEntry {
