@@ -99,7 +99,7 @@ export const AWGZO_PRODUCTS: AwgzoProduct[] = [
     tag: "WebAR · Try-On",
     description: "Try earrings, necklaces, hairbands, hair clips and hijabs live with your camera or a photo. Every piece follows your face in real time.",
     icon: "face",
-    url: "https://liveweb-tan.vercel.app",
+    url: "https://awgzo.com/tryon-face/",
     demoPath: "/tryon-face/",
     pitch: {
       headline: "See it on you before it reaches your cart.",
@@ -164,6 +164,7 @@ export const AWGZO_PRODUCTS: AwgzoProduct[] = [
     description: "Try watches, rings and bracelets on your hand with live camera tracking, before you buy.",
     icon: "hand",
     url: "https://hand-try-on.vercel.app/",
+    demoPath: "/tryon-hands/",
     pitch: {
       headline: "Your hand. Your style. Tried before you buy.",
       intro: "Virtual Try-On for Hands puts watches, rings and bracelets on your hand using only your camera. The piece stays on your hand as you turn it, so you can judge the look from every angle.",

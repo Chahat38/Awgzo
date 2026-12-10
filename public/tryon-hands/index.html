@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Try-On for Hands — Watches, Bangles &amp; Rings | AWGZO Demo</title>
+<style>@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('vendor/fonts/cormorant-garamond-500.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('vendor/fonts/cormorant-garamond-600.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:300;font-display:swap;src:url('vendor/fonts/jost-300.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url('vendor/fonts/jost-400.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url('vendor/fonts/jost-500.woff2') format('woff2')}</style>
+<style>
+:root{--ink:#14213d;--teal:#2f6f73;--mist:#eef1f6;--pearl:#faf9f7;--line:#dde2ea;--soft:#6b7690}
+*{box-sizing:border-box;margin:0}
+body{font-family:Jost,sans-serif;background:var(--pearl);color:var(--ink);font-weight:300}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',serif;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;position:sticky;top:0;background:#faf9f7ee;backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid var(--line)}
+.logo{font-size:30px;letter-spacing:.18em}
+.logo small{display:block;font:300 10px Jost;letter-spacing:.35em;color:var(--soft)}
+nav a{margin:0 14px;color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.08em}
+.cart{background:var(--ink);color:#fff;border-radius:30px;padding:8px 18px;font-size:13px}
+.hero{padding:70px 5vw 40px;text-align:center;background:radial-gradient(circle at 50% 0,#e4ebf5,transparent 70%)}
+.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.05}
+.hero p{max-width:560px;margin:18px auto 26px;color:var(--soft);line-height:1.7}
+.btn{border:0;cursor:pointer;font:400 14px Jost;letter-spacing:.06em;padding:12px 24px;border-radius:30px;background:var(--teal);color:#fff;transition:.2s}
+.btn:hover{background:var(--ink)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.4;cursor:wait}
+section{padding:60px 5vw}
+.studio{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:36px;align-items:start}
+.stagewrap{position:relative}
+#stage{position:relative;width:100%;aspect-ratio:4/3;background:#0b1428;border-radius:18px;overflow:hidden;display:grid;place-items:center;border:1px solid #ffffff22}
+#stage video,#stage img,#stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+#stage.mirror{transform:scaleX(-1)}
+#stage img,#stage video{display:none}
+#msg{position:absolute;z-index:3;bottom:14px;left:50%;transform:translateX(-50%);background:#000a;padding:7px 16px;border-radius:20px;font-size:13px;white-space:nowrap}
+#hint{color:#ffffff88;text-align:center;padding:0 30px;z-index:2;line-height:1.7}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.controls .btn.ghost{color:#fff;border-color:#fff8}.controls .btn.ghost:hover{background:#fff;color:var(--ink)}
+.side h2{font-size:34px;margin-bottom:8px}.side p{color:#ffffffaa;line-height:1.7;font-size:15px}
+#worn{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.chip{display:flex;justify-content:space-between;align-items:center;background:#ffffff12;border-radius:12px;padding:10px 14px;font-size:14px}
+.chip button{background:none;border:0;color:#fff9;cursor:pointer;font-size:16px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0 36px}
+.tab{padding:9px 20px;border-radius:30px;border:1px solid var(--line);background:#fff;cursor:pointer;font:400 14px Jost;color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+h2.title{text-align:center;font-size:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #14213d1a}
+.card.on{outline:2px solid var(--teal)}
+.card .ph{aspect-ratio:6/5;background:linear-gradient(160deg,#f1f4f9,#dfe6f1);display:grid;place-items:center}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:16px 18px 20px}
+.card small{color:var(--teal);letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+.card h3{font-size:23px;margin:4px 0}
+.card .pr{font-size:18px;margin-bottom:14px}
+.card .row{display:flex;gap:8px}.card .row .btn{flex:1;padding:10px 8px;font-size:13px}
+footer{text-align:center;padding:40px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;transition:.3s;z-index:9}
+#toast.s{transform:translateX(-50%)}
+@media(max-width:860px){.studio{grid-template-columns:1fr}nav{display:none}}
+.chip{flex-wrap:wrap}.adj{width:100%;display:grid;gap:5px;margin-top:8px}.adj label{display:flex;justify-content:space-between;gap:12px;font-size:12px;opacity:.85}.adj input{flex:1;accent-color:#7fb5b8}.adj .btn.ghost{color:#fff;border-color:#fff6}
+#boot{position:absolute;inset:0;z-index:6;background:#0b1428ee;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:24px}#boot .bar{width:min(320px,80%);height:6px;background:#ffffff22;border-radius:6px;overflow:hidden}#boot .bar i{display:block;height:100%;width:0;background:#7fb5b8;transition:width .2s}#boot small{opacity:.6;font-size:12px}#cv3{pointer-events:none}
+</style>
+    <meta name="description" content="Try watches, bangles and rings on your hand with live camera tracking. A WebAR demo built by AWGZO." />
+    <link rel="canonical" href="https://awgzo.com/products/tryon-hands/" />
+    <meta property="og:title" content="Virtual Try-On for Hands — Watches, Bangles &amp; Rings | AWGZO Demo" />
+    <meta property="og:description" content="Try watches, bangles and rings on your hand with live camera tracking. A WebAR demo built by AWGZO." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://awgzo.com/tryon-hands/" />
+    <meta property="og:image" content="https://awgzo.com/og-awgzo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+<body>
+<header>
+  <div class="logo">AURELLE<small>WATCHES · BANGLES · RINGS</small></div>
+  <nav><a href="https://awgzo.com/products/tryon-hands/" style="font-weight:400">← AWGZO</a><a href="#studio">Try-On Studio</a><a href="#shop">Collection</a></nav>
+  <div class="cart" id="cart">Bag · 0</div>
+</header>
+
+<div class="hero">
+  <h1>See it on you,<br>before it's yours.</h1>
+  <p>Try our watch, gold bangle and diamond ring live with your camera. Show your hand and each piece fits itself to your wrist or finger and follows every move in real time.</p>
+  <a href="#studio"><button class="btn">Start Virtual Try-On</button></a>
+  <p style="margin-top:14px;font-size:13px"><a href="https://awgzo.com/products/tryon-hands/" style="color:var(--soft);text-decoration:none">← Back to the AWGZO demo page</a></p>
+</div>
+
+<section class="studio" id="studio">
+  <div class="stagewrap">
+    <div id="stage">
+      <video id="vid" playsinline muted></video><img id="pic" alt="">
+      <canvas id="cv"></canvas><canvas id="cv3"></canvas>
+      <div id="boot"><div id="bootT">Preparing your try-on studio…</div><div class="bar"><i id="barI"></i></div><small>First visit only — it is saved on your device, so next time it opens instantly.</small></div>
+      <div id="hint">Choose <b>Start Camera</b>,<br>then pick a watch, bangle or ring from the collection below and show your hand.</div>
+    </div>
+    <div id="msg">Loading hand engine…</div>
+    <div class="controls">
+      <button class="btn" id="bCam" disabled>Start Camera</button>
+      <button class="btn ghost" id="bSnap" disabled>Save Snapshot</button>
+      <button class="btn ghost" id="bStop" disabled>Stop</button>
+    </div>
+  </div>
+  <div class="side">
+    <h2>Your look</h2>
+    <p>Show the back of your hand to the camera. Pick a watch, a bangle and a ring and wear them all together.</p><p style="margin-top:10px;padding:10px 14px;background:#ffffff14;border-radius:12px;font-size:13px"><b>Auto-fit is on.</b> Every piece sizes and aligns itself to your hand. Use the sliders below only to fine-tune; your changes are remembered. <b>Back to auto-fit</b> undoes them.</p>
+    <div id="worn"></div>
+  </div>
+</section>
+
+<section id="shop">
+  <h2 class="title">The Collection</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"><p style="grid-column:1/-1;text-align:center;color:#6b7690">Loading collection…</p></div>
+</section>
+<footer>© 2026 Aurelle · Virtual try-on demo built by AWGZO</footer>
+<div id="toast"></div>
+
+<script>
+window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(e.message)});window.addEventListener('unhandledrejection',function(e){window.__errs.push(String(e.reason))});
+setTimeout(function(){var g=document.getElementById('grid');if(g&&!g.children.length){g.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:30px;line-height:1.7">The collection could not load.<br>Press <b>Ctrl+F5</b> to refresh. If it stays empty, send this message to your developer:<br><small>'+(window.__errs.join(' | ')||'no error captured')+'</small></p>'}},4000);
+</script>
+<script type="module">
+const $=id=>document.getElementById(id);
+const stage=$('stage'),vid=$('vid'),pic=$('pic'),cv=$('cv'),msg=$('msg'),ctx=cv.getContext('2d');
+const cv3=$('cv3');let vw=1280,vh=960,mode=null,found=false,S=null,r3=null,cam3=null,m3=null;
+function resize(w,h){vw=cv.width=w;vh=cv.height=h;stage.style.aspectRatio=w+'/'+h;if(r3){r3.setSize(w,h,false);cam3.right=w;cam3.bottom=-h;cam3.updateProjectionMatrix()}}
+resize(1280,960);
+
+const ITEMS=[];
+/* ---------- shop UI ---------- */
+const sel={},bag=[],adj=(()=>{try{return JSON.parse(localStorage.getItem('aurelleAdj2'))||{}}catch(e){return{}}})(),saveAdj=()=>{try{localStorage.setItem('aurelleAdj2',JSON.stringify(Object.assign({},adj,{w1:undefined})))}catch(e){}};let filter='All';
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),1800)};
+function renderShop(){
+ const cats=['All',...new Set(ITEMS.map(i=>i.cat))];
+ $('tabs').innerHTML=cats.map(c=>`<button class="tab ${c===filter?'on':''}" data-c="${c}">${c}</button>`).join('');
+ $('grid').innerHTML=!ITEMS.length?'<p style="grid-column:1/-1;text-align:center;color:#6b7690">Loading collection…</p>':ITEMS.filter(i=>filter==='All'||i.cat===filter).map(i=>`<div class="card ${sel[i.cat]===i.id?'on':''}"><div class="ph"><img src="${i.img}" alt="${i.name}"${i.contain?' style="object-fit:contain;padding:18px;mix-blend-mode:multiply"':''}></div><div class="bd"><small>${i.cat}</small><h3>${i.name}</h3><div class="row"><button class="btn" data-t="${i.id}">${sel[i.cat]===i.id?'Remove try-on':'Try on'}</button><button class="btn ghost" data-a="${i.id}">Add to bag</button></div></div></div>`).join('');
+ $('worn').innerHTML=Object.values(sel).map(id=>{const i=ITEMS.find(x=>x.id===id);const A=adj[i.id]||{s:1,x:0,y:0},sl=(k,l,mn,mx,st)=>`<label>${l}<input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${A[k]||(k==='s'?1:0)}"></label>`;return `<div class="chip"><span>${i.name}</span><button data-r="${i.cat}">✕</button><div class="adj" data-i="${i.id}">${isH(i.type)?'<details><summary style="cursor:pointer;font-size:12px;opacity:.7;margin:4px 0">Fine-tune (optional)</summary>':''}${sl('s','Size',.5,2,.02)}${sl('x',i.type==='ear'?'Spread':'Left ↔ Right',-.3,.3,.005)}${sl('y','Up ↕ Down',-.4,.4,.005)}${(i.type==='hat'||i.type==='glass'||isH(i.type))?sl('r','Tilt °',-45,45,1):''}${isH(i.type)?sl('a',i.type==='ring'?'Along finger':'Along arm',-.5,.5,.01)+sl('q',i.type==='ring'?'Spin around finger °':'Spin around wrist °',-180,180,1):''}${isH(i.type)?'<button class="btn ghost" data-fl="1" style="padding:6px;font-size:12px">Flip dial side (use if dial shows on the palm)</button>':''}<button class="btn ghost" data-z="${i.id}" style="padding:6px;font-size:12px">Back to auto-fit</button>${isH(i.type)?'</details>':''}</div></div>`}).join('')||'<p style="opacity:.6;font-size:14px">Nothing selected yet.</p>';
+ $('cart').textContent=`Bag · ${bag.length}`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-t],[data-a],[data-r],[data-z],[data-fl]');if(!b)return;
+ if(b.dataset.c)filter=b.dataset.c;
+ if(b.dataset.t){const i=ITEMS.find(x=>x.id===b.dataset.t);if(sel[i.cat]===i.id)delete sel[i.cat];else{sel[i.cat]=i.id;if(isH(i.type)){delete adj[i.id];H3=null;Hd=null;resetHF()}}if(!mode)$('studio').scrollIntoView({behavior:'smooth'})}
+ if(b.dataset.r)delete sel[b.dataset.r];
+ if(b.dataset.z){delete adj[b.dataset.z];saveAdj()}
+ if(b.dataset.fl){flipW=!flipW;H3=null;try{localStorage.setItem('aurelleFlip',flipW?'1':'0')}catch(e){}}
+ if(b.dataset.a){const i=ITEMS.find(x=>x.id===b.dataset.a);bag.push(i);toast(i.name+' added to bag')}
+ renderShop()});
+
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.k)return;const id=t.closest('.adj').dataset.i;(adj[id]=adj[id]||{s:1,x:0,y:0})[t.dataset.k]=+t.value;saveAdj()});
+/* ---------- engine boot: first visit downloads + saves everything, later visits are instant ---------- */
+const bootEl=$('boot'),barI=$('barI'),bootT=$('bootT');
+const EXTRA=[['models/watch-v2.glb',1269592],['models/bangle.glb',4352244],['models/ring.glb',3259124]],CACHE='aurelle-hand-v1';
+const mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+let bootBase='Preparing your try-on studio…';
+const setP=(f,t)=>{if(t)bootBase=t;const p=Math.min(100,Math.round(f*100));barI.style.width=p+'%';bootT.textContent=bootBase+(f>0?' '+p+'%':'')};
+const withTimeout=(p,ms,what)=>Promise.race([p,new Promise((ok,no)=>setTimeout(()=>no(new Error(what+' took too long')),ms))]);
+const loadScript=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.appendChild(s)});
+async function warm(list){
+ if(!('caches' in window))return;
+ const c=await caches.open(CACHE),total=list.reduce((s,f)=>s+f[1],0)||1;let done=0;
+ for(const [u,sz] of list){
+  try{
+   if(await c.match(u)){done+=sz;setP(done/total);continue}
+   setP(done/total,'Installing try-on engine — first visit only…');
+   const r=await fetch(u);if(!r.ok)throw 0;const rd=r.body&&r.body.getReader();
+   if(rd){const ch=[];let got=0;for(;;){const x=await rd.read();if(x.done)break;ch.push(x.value);got+=x.value.length;setP((done+got)/total)}
+    await c.put(u,new Response(new Blob(ch),{headers:r.headers}))}else await c.put(u,r);
+   done+=sz;setP(done/total)}
+  catch(e){console.warn('skip',u)}}}
+let F3=null,Fd=null,lm=null,lmMk=null,fb='GPU',run='VIDEO',rebuilding=false,lmMod=null,lmFs=null,lmLocal=false,hand=null,handBusy=false,H3=null,lastHand=0,handCPU=false,flipW=(()=>{try{return localStorage.getItem('aurelleFlip')==='1'}catch(e){return false}})(),lastSeen=0,pose=null,poseBusy=false,P3=null,lastPose=0,handW=null,hs=0,hRight=false,Hd=null,lastFrameT=0,lastHT=-1,handMs=0;
+async function startEngine(loc){
+ const CDN='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+ setP(.85,'Loading hand engine…');
+ const mod=await withTimeout(import(loc?'./vendor/mp/vision_bundle.mjs':CDN+'/vision_bundle.mjs'),30000,'Engine script');
+ const fs=await withTimeout(mod.FilesetResolver.forVisionTasks(loc?'vendor/mp/wasm':CDN+'/wasm'),30000,'Engine files');
+ lmMod=mod;lmFs=fs;lmLocal=loc;return true}
+async function boot(){
+ const retry=()=>{if(!bootEl.querySelector('button')){const b=document.createElement('button');b.className='btn';b.textContent='Retry';b.onclick=()=>location.reload();bootEl.appendChild(b)}};
+ const wd=setTimeout(()=>{if(bootEl.style.display!=='none'){bootT.textContent='Still working… stuck at: '+bootBase.replace('…','');bootEl.querySelector('small').textContent='This is taking too long. Press Retry. If it keeps happening, add ?reset to the end of the link and open it.';retry()}},25000);
+ try{
+  if(/[?&]reset\b/.test(location.search)){try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname);return}
+  if(/FBAN|FBAV|Instagram|WhatsApp|Snapchat|Line\//i.test(navigator.userAgent))msg.textContent='Tip: open this link in Chrome or Safari so the camera can start';
+  let local=false,list=[];
+  setP(.02,'Checking files…');
+  try{const r=await withTimeout(fetch('vendor/manifest.json',{cache:'no-store'}),8000,'File list');if(r.ok){list=(await r.json()).files.map(f=>['vendor/'+f.p,f.s]);local=true}}catch(e){console.warn('no local files',e)}
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  setP(.05,local?'Installing try-on engine — first visit only…':'Loading try-on engine…');
+  await Promise.race([warm(local?list.concat(EXTRA):EXTRA),new Promise(r=>setTimeout(r,60000))]);
+  try{lm=await startEngine(local)}catch(e1){console.warn('first attempt failed',e1);if(!local)throw e1;setP(.85,'Trying backup source…');lm=await startEngine(false)}
+  ['bCam'].forEach(i=>$(i).disabled=false);msg.textContent='Ready — start your camera';
+  clearTimeout(wd);bootEl.style.display='none';load3D(local);
+ }catch(e){clearTimeout(wd);console.error(e);bootT.textContent='Could not start the try-on engine';barI.style.width='0%';
+  const sm=bootEl.querySelector('small');sm.textContent='Reason: '+(e&&e.message?e.message:e)+'. Check your internet, then try again.';
+  retry()}}
+
+/* ---------- 3D layer (real 3D necklace from your .glb) ---------- */
+let sc3,rig3,T3=null,rigW=null,mw=null,mb=null,mr=null;
+async function load3D(local){try{
+ const T='https://cdn.jsdelivr.net/npm/three@0.147.0/';
+ await loadScript(local?'vendor/three.min.js':T+'build/three.min.js');await loadScript(local?'vendor/GLTFLoader.js':T+'examples/js/loaders/GLTFLoader.js');
+ const r=new THREE.WebGLRenderer({canvas:cv3,alpha:true,antialias:true,preserveDrawingBuffer:true});
+ r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.setPixelRatio(1);r.setSize(vw,vh,false);
+ const cam=new THREE.OrthographicCamera(0,vw,0,-vh,1,4000);cam.position.z=2000;
+ sc3=new THREE.Scene();rig3=new THREE.Group();sc3.add(rig3,new THREE.AmbientLight(0xffffff,.5));
+ const es=new THREE.Scene();es.background=new THREE.Color(0x555a66);
+ [[0,6,0,8,.3,8,6],[5,2,5,.3,4,4,4],[-5,2,4,.3,4,4,3],[0,2,-6,6,4,.3,2]].forEach(a=>{const m=new THREE.Mesh(new THREE.BoxGeometry(a[3],a[4],a[5]),new THREE.MeshBasicMaterial({color:new THREE.Color().setScalar(a[6])}));m.position.set(a[0],a[1],a[2]);es.add(m)});
+ sc3.environment=new THREE.PMREMGenerator(r).fromScene(es,.04).texture;
+ r3=r;cam3=cam;resize(vw,vh);
+ try{const gw=await new Promise((ok,no)=>new THREE.GLTFLoader().load('models/watch-v2.glb',ok,undefined,no));
+  const wm=gw.scene,wb=new THREE.Box3().setFromObject(wm),wc=wb.getCenter(new THREE.Vector3()),ws=wb.getSize(new THREE.Vector3());
+  wm.position.set(-wc.x,-(wb.min.y+.45*ws.y),-wc.z);const wf=new THREE.Group();wf.add(wm);wf.scale.setScalar(1/ws.z);
+  wm.traverse(o=>{if(o.isMesh){if(o.material.map){o.material.metalness=.55;o.material.roughness=.3}else o.material.color.multiplyScalar(.7);o.material.envMapIntensity=1.3}});
+  const occ2=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.75,32),new THREE.MeshBasicMaterial({colorWrite:false}));occ2.rotation.z=Math.PI/2;occ2.renderOrder=-1;wf.add(occ2);
+  const sq=new THREE.Group();sq.scale.y=.72;sq.add(wf);rigW=new THREE.Group();rigW.add(sq);rigW.visible=false;sc3.add(rigW);mw=rigW;
+  ITEMS.push({id:'w1',cat:'Watches',name:'Luxury Watch',price:12500,img:thumb(wf),contain:1,type:'watch',w:1});renderShop()}catch(e){console.info('no watch model',e)}
+ try{const loadG=u=>new Promise((ok,no)=>new THREE.GLTFLoader().load(u,ok,undefined,no));
+  const prep=m=>{const b=new THREE.Box3().setFromObject(m),c=b.getCenter(new THREE.Vector3());m.position.sub(c);m.traverse(o=>{if(o.isMesh){o.material.metalness=.55;o.material.roughness=.3;o.material.envMapIntensity=1.3;o.renderOrder=1}});return m};
+  const occ=(r,h,z)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,32),new THREE.MeshBasicMaterial({colorWrite:false}));if(z)o.rotation.x=Math.PI/2;o.renderOrder=-1;return o};
+  try{const bm=prep((await loadG('models/bangle.glb')).scene),bh=new THREE.Group();bh.add(bm,occ(.31,.5,0));bh.rotation.z=-Math.PI/2;bh.position.x=-.15;bh.scale.setScalar(1.18);
+   mb=new THREE.Group();mb.add(bh);mb.visible=false;sc3.add(mb);const tg=new THREE.Group();tg.add(bm.clone());
+   ITEMS.push({id:'b1',cat:'Bangles',name:'Gold Bangle',price:18500,img:thumb(tg,[.95,.35,0]),contain:1,type:'bangle',w:1});renderShop()}catch(e){console.info('no bangle model',e)}
+  try{const rm=prep((await loadG('models/ring.glb')).scene),rh=new THREE.Group();rh.add(rm,occ(.37,.46,1));rh.rotation.y=Math.PI/2;
+   mr=new THREE.Group();mr.add(rh);mr.visible=false;sc3.add(mr);const tg=new THREE.Group();tg.add(rm.clone());
+   ITEMS.push({id:'r1',cat:'Rings',name:'Diamond Ring',price:24500,img:thumb(tg,[.25,-.55,0]),contain:1,type:'ring',w:1});renderShop()}catch(e){console.info('no ring model',e)}
+ }catch(e){console.info('extra models',e)}
+ }catch(e){console.warn('3D layer unavailable — using flat necklace',e);r3=null;m3=null}}
+function render3D(){if(!r3||!cam3)return;
+ const nowF=performance.now(),dtF=Math.min(.1,Math.max(.001,(nowF-lastFrameT)/1000));lastFrameT=nowF;const kk=1-Math.exp(-dtF/.03);
+ if(mw||mb){const wOn=!!(mw&&sel.Watches==='w1'&&H3&&mode),bOn=!!(mb&&sel.Bangles==='b1'&&H3&&mode);
+  if(mw)mw.visible=wOn;if(mb)mb.visible=bOn;
+  if(wOn||bOn){
+   // glide to the newest tracked pose every screen frame, so pieces move smoothly even though the hand model runs slower than the screen
+   if(!Hd)Hd={pos:H3.pos.clone(),q:H3.q.clone(),L:H3.L,ax:H3.ax.clone(),D:H3.D};
+   else{Hd.pos.lerp(H3.pos,kk);Hd.q.slerp(H3.q,kk);Hd.L+=(H3.L-Hd.L)*kk;Hd.D+=(H3.D-Hd.D)*kk;Hd.ax.lerp(H3.ax,kk).normalize()}
+   const put=(rig,A)=>{const k=Hd.L;rig.position.copy(Hd.pos).add(Hd.ax.clone().multiplyScalar((A.a||0)*k)).add(new THREE.Vector3(A.x*k*1.5,-A.y*k*1.5,0));
+    const spin=new THREE.Quaternion().setFromAxisAngle(Hd.ax,(A.q||0)*Math.PI/180),tilt=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-(A.r||0)*Math.PI/180);
+    rig.quaternion.copy(Hd.q).premultiply(spin).premultiply(tilt);rig.scale.setScalar(Hd.D*A.s)};
+   if(wOn)put(mw,adj.w1||{s:1,x:0,y:0,r:0});if(bOn)put(mb,adj.b1||{s:1,x:0,y:0,r:0})}else Hd=null}
+ if(mr){const on=!!(sel.Rings==='r1'&&F3&&mode);mr.visible=on;
+  if(on){const A=adj.r1||{s:1,x:0,y:0,r:0};
+   if(!Fd)Fd={pos:F3.pos.clone(),q:F3.q.clone(),L:F3.L,ax:F3.ax.clone()};else{Fd.pos.lerp(F3.pos,kk);Fd.q.slerp(F3.q,kk);Fd.L+=(F3.L-Fd.L)*kk;Fd.ax.lerp(F3.ax,kk).normalize()}
+   const k=Fd.L;mr.position.copy(Fd.pos).add(Fd.ax.clone().multiplyScalar((A.a||0)*k)).add(new THREE.Vector3(A.x*k,-A.y*k,0));
+   const spin=new THREE.Quaternion().setFromAxisAngle(Fd.ax,(A.q||0)*Math.PI/180),tilt=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-(A.r||0)*Math.PI/180);
+   mr.quaternion.copy(Fd.q).premultiply(spin).premultiply(tilt);mr.scale.setScalar(Fd.L*.526*A.s)}else Fd=null}
+ r3.render(sc3,cam3)}
+function thumb(g,ro){const ts=new THREE.Scene();ts.environment=sc3.environment;ts.add(new THREE.AmbientLight(0xffffff,.5));const c=g.clone();c.rotation.set(...(ro||[.55,-.7,0]));ts.add(c);
+ const cm=new THREE.PerspectiveCamera(30,1.2,.05,50);cm.position.set(0,.1,3.4);cm.lookAt(0,0,0);r3.setSize(480,400,false);r3.render(ts,cm);const u=r3.domElement.toDataURL('image/png');r3.setSize(vw,vh,false);return u}
+
+const needH=()=>sel.Watches==='w1'||sel.Bangles==='b1'||sel.Rings==='r1',isH=t=>t==='watch'||t==='bangle'||t==='ring';
+/* ---------- hand tracking (only loads when a watch is tried on) ---------- */
+async function loadHand(){if(hand||handBusy||!lmMod)return;handBusy=true;msg.textContent='Loading hand tracking…';
+ const urls=(lmLocal?['vendor/hand_landmarker.task']:[]).concat('https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task');
+ for(const u of urls){for(const d of (handCPU?['CPU']:[fb,'CPU'])){try{hand=await lmMod.HandLandmarker.createFromOptions(lmFs,{baseOptions:{modelAssetPath:u,delegate:d},runningMode:'VIDEO',numHands:1});break}catch(e){}}if(hand)break}
+ msg.textContent=hand?'Hand tracking ready — show the back of your wrist to the camera':'Hand tracking unavailable on this device';handBusy=false}
+/* One-Euro filter: heavy smoothing when the hand is still, almost no lag when it moves fast */
+const lpA=(c,dt)=>{const r=2*Math.PI*c*dt;return r/(r+1)};
+class OE{constructor(mc,b){this.mc=mc;this.b=b;this.x=null;this.d=0;this.t=0}
+ f(v,t){if(this.x===null){this.x=v;this.t=t;return v}const dt=Math.max((t-this.t)/1000,.001);this.t=t;
+  const dv=(v-this.x)/dt;this.d+=lpA(1,dt)*(dv-this.d);this.x+=lpA(this.mc+this.b*Math.abs(this.d),dt)*(v-this.x);return this.x}
+ reset(){this.x=null;this.d=0}}
+const HF={px:new OE(.9,.01),py:new OE(.9,.01),ax:new OE(1.2,.4),ay:new OE(1.2,.4),L:new OE(.35,.002),D:new OE(.35,.002),fx:new OE(.9,.01),fy:new OE(.9,.01),fL:new OE(.35,.002)};
+const resetHF=()=>{for(const k in HF)HF[k].reset();hs=0;P3=null;F3=null;Fd=null};
+try{if(localStorage.getItem('aurelleWatchV')!=='3'){delete adj.w1;saveAdj();localStorage.setItem('aurelleWatchV','3')}}catch(e){}
+let handL=0,DBG=null;const DEBUG=/[?&]debug/.test(location.search);
+function setHand(res){const now=performance.now(),Lm=res.landmarks&&res.landmarks[0],WL=res.worldLandmarks&&res.worldLandmarks[0],wt=needH();
+ if(!Lm){if(now-lastSeen>600){H3=null;resetHF()}if(wt)msg.textContent='No hand found — hold your hand up, back of the wrist facing the camera';return}
+ lastSeen=now;
+ // handedness: vote over recent frames so one wrong frame can never flip the watch to the palm side
+ const hd=res.handedness&&res.handedness[0]&&res.handedness[0][0];
+ if(hd){hs=hs*.92+(hd.categoryName==='Right'?1:-1)*(hd.score||.8);if(Math.abs(hs)>.6)hRight=hs>0}
+ const P=i=>new THREE.Vector3(Lm[i].x*vw,-Lm[i].y*vh,0),Wd=i=>WL?new THREE.Vector3(WL[i].x,-WL[i].y,-WL[i].z):new THREE.Vector3(Lm[i].x*vw,-Lm[i].y*vh,-Lm[i].z*vw);
+ const p0=P(0),mc=P(5).add(P(9)).add(P(13)).add(P(17)).multiplyScalar(.25),axH=mc.clone().sub(p0).normalize(),l9=P(9).sub(p0).length();
+ if(!(l9>1))return;
+ // arm direction: blend the hand direction with the forearm direction (pose model) when the forearm is clearly visible
+ let ax=axH;if(P3&&now-P3.t<900&&P3.ax.dot(axH)>.5)ax=axH.clone().multiplyScalar(.45).add(P3.ax.clone().multiplyScalar(.55)).normalize();
+ ax.set(HF.ax.f(ax.x,now),HF.ay.f(ax.y,now),0).normalize();
+ handW={x:Lm[0].x,y:Lm[0].y};
+ const fw=Wd(9).sub(Wd(0));fw.normalize();
+ const n=new THREE.Vector3().crossVectors(Wd(5).sub(Wd(17)),fw).normalize();
+ const bk=(hRight!==flipW)?n.clone().negate():n.clone(),back=bk.sub(ax.clone().multiplyScalar(bk.dot(ax))).normalize();
+ if(!isFinite(back.x+back.y+back.z))return;
+ const z=new THREE.Vector3().crossVectors(ax,back).normalize(),q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(ax,back,z));
+ // size: pixels-per-metre taken from the least foreshortened hand segments, so tilting the hand does not shrink the watch
+ let D;
+ if(WL){const r=[];for(const [a,b] of [[0,9],[0,5],[0,13],[0,17]]){const d3=Wd(a).distanceTo(Wd(b));if(d3>.02)r.push(P(a).distanceTo(P(b))/d3)}
+  r.sort((u,v)=>u-v);D=r.length?.06*r[r.length>>1]:.85*l9}   // only the long wrist-to-knuckle segments are used: short finger-to-finger ones go wild when the palm is edge-on
+ else{const pw=P(5).distanceTo(P(17));D=.85*Math.max(pw,l9*.85)}
+ D=Math.min(.72*l9,Math.max(.45*l9,D));   // wrist is always ~0.45-0.72 of the palm length: stops a bad depth estimate from blowing the watch up
+ handL=l9;const pos=p0.clone().sub(ax.clone().multiplyScalar(D*.3));   // D = 6cm in pixels; landmark 0 is already at the wrist crease so only ~1.8cm further up the arm (was 3cm: slid down the forearm and drifted sideways when the wrist was bent)
+ const fx=HF.px.f(pos.x,now),fy=HF.py.f(pos.y,now),fD=HF.D.f(D,now),fL=HF.L.f(D/.72,now);
+ if(wt)msg.textContent='Hand detected ✓ — auto-fitted to your hand';
+ if(DEBUG)DBG={p0:p0.clone(),axH:axH.clone(),ax:ax.clone(),pos:new THREE.Vector3(fx,fy,0),l9,arm:(P3&&now-P3.t<900)?P3.ax.clone():null,kn:[5,9,13,17].map(P)};
+ {const f13=P(13),fa=P(14).sub(f13),flen=fa.length();   // ring finger: knuckle (13) to middle joint (14)
+  if(flen>1){fa.normalize();const fb=back.clone().sub(fa.clone().multiplyScalar(back.dot(fa)));
+   if(fb.lengthSq()>1e-4){fb.normalize();const fz=new THREE.Vector3().crossVectors(fa,fb).normalize(),fq=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(fa,fb,fz)),
+     fp=f13.clone().add(P(14).sub(f13).multiplyScalar(.42)),fx2=HF.fx.f(fp.x,now),fy2=HF.fy.f(fp.y,now),fL2=HF.fL.f(flen,now);
+    if(!F3)F3={pos:new THREE.Vector3(fx2,fy2,0),q:fq.clone(),L:fL2,ax:fa.clone(),t:now};
+    else{if(fq.dot(F3.q)<0)fq.set(-fq.x,-fq.y,-fq.z,-fq.w);const dtf=Math.max((now-F3.t)/1000,.001),angf=2*Math.acos(Math.min(1,Math.abs(fq.dot(F3.q))))/dtf;
+     F3.q.slerp(fq,lpA(1.5+.6*angf,dtf));F3.pos.set(fx2,fy2,0);F3.L=fL2;F3.ax.copy(fa);F3.t=now}}}}
+ if(!H3)H3={pos:new THREE.Vector3(fx,fy,0),q:q.clone(),L:fL,ax:ax.clone(),D:fD,t:now};
+ else{if(q.dot(H3.q)<0)q.set(-q.x,-q.y,-q.z,-q.w);
+  const dt=Math.max((now-H3.t)/1000,.001),ang=2*Math.acos(Math.min(1,Math.abs(q.dot(H3.q))))/dt;
+  H3.q.slerp(q,lpA(1.5+.6*ang,dt));H3.pos.set(fx,fy,0);H3.L=fL;H3.D=fD;H3.ax.copy(ax);H3.t=now}}
+
+async function loadPose(){if(pose||poseBusy||!lmMod)return;poseBusy=true;
+ const urls=(lmLocal?['vendor/pose_landmarker_lite.task']:[]).concat('https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task');
+ for(const u of urls){for(const d of (handCPU?['CPU']:[fb,'CPU'])){try{pose=await lmMod.PoseLandmarker.createFromOptions(lmFs,{baseOptions:{modelAssetPath:u,delegate:d},runningMode:'VIDEO',numPoses:1});break}catch(e){}}if(pose)break}
+ poseBusy=false}
+function setArm(res){const L=res.landmarks&&res.landmarks[0];if(!L||!handW)return;let best=null,bd=.07;
+ [[15,13],[16,14]].forEach(([wi,ei])=>{const a=L[wi],e=L[ei];if(!a||!e||(a.visibility!==undefined&&a.visibility<.6)||(e.visibility!==undefined&&e.visibility<.6))return;
+  const d=Math.hypot(a.x-handW.x,a.y-handW.y);if(d<bd){const v=new THREE.Vector3((a.x-e.x)*vw,-(a.y-e.y)*vh,0);const fl=v.length();if(fl>.05*vw&&(!handL||(fl>1.0*handL&&fl<4.5*handL))){bd=d;best=v.normalize()}}});
+ if(best)P3={ax:best,t:performance.now()}}
+/* ---------- camera / photo / snapshot ---------- */
+function showSrc(m){mode=m;S=null;T3=null;H3=null;Hd=null;resetHF();$('hint').style.display='none';vid.style.display=m==='cam'?'block':'none';pic.style.display=m==='img'?'block':'none';stage.classList.toggle('mirror',m==='cam');$('bSnap').disabled=$('bStop').disabled=false}
+$('bCam').onclick=async()=>{try{
+ const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:mobile?640:1280},height:{ideal:mobile?480:720}},audio:false});
+ vid.srcObject=s;await vid.play();resize(vid.videoWidth,vid.videoHeight);showSrc('cam')}
+ catch(e){msg.textContent=e&&e.name==='NotAllowedError'?'Camera permission denied — allow it in your browser settings':'Camera unavailable — try Chrome/Safari over https, or upload a photo'}};
+function stopCam(){if(vid.srcObject){vid.srcObject.getTracks().forEach(t=>t.stop());vid.srcObject=null}}
+$('bStop').onclick=()=>{stopCam();mode=null;found=false;T3=null;H3=null;vid.style.display=pic.style.display='none';$('hint').style.display='';$('bSnap').disabled=$('bStop').disabled=true;msg.textContent='Stopped'};
+$('bSnap').onclick=()=>{const c=document.createElement('canvas');c.width=vw;c.height=vh;const x=c.getContext('2d');
+ if(mode==='cam'){x.translate(vw,0);x.scale(-1,1)}
+ x.drawImage(mode==='cam'?vid:pic,0,0,vw,vh);x.drawImage(cv,0,0,vw,vh);if(r3){render3D();x.drawImage(cv3,0,0,vw,vh)}
+ const a=document.createElement('a');a.download='aurelle-tryon.png';a.href=c.toDataURL('image/png');a.click();toast('Snapshot saved')};
+
+let lastT=-1,lastRun=0;
+function loop(){requestAnimationFrame(loop);
+ const now=performance.now();
+ if(needH()&&lmMod&&!hand&&!handBusy)loadHand();
+ if(hand&&needH()&&mode==='cam'&&vid.readyState>=2&&vid.currentTime!==lastHT&&now-lastHand>16){lastHT=vid.currentTime;lastHand=now;let hr=null;const t0=performance.now();try{hr=hand.detectForVideo(vid,now)}catch(e){H3=null;if(!handCPU){handCPU=true;hand=null}}handMs+=(performance.now()-t0-handMs)*.2;if(hr)try{setHand(hr)}catch(e){console.warn('hand fit',e)}}
+ if(needH()&&lmMod&&hand&&!pose&&!poseBusy)loadPose();
+ if(pose&&needH()&&mode==='cam'&&vid.readyState>=2&&now-lastPose>(handMs>18?220:110)){lastPose=now;try{setArm(pose.detectForVideo(vid,now))}catch(e){P3=null}}
+ ctx.clearRect(0,0,vw,vh);dbgDraw();render3D()}
+function dbgDraw(){if(!DEBUG||!DBG||!mode||!needH())return;const d=DBG,L=(a,b,c)=>{ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a.x,-a.y);ctx.lineTo(b.x,-b.y);ctx.stroke()},
+  Dt=(p,c,r)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,-p.y,r,0,7);ctx.fill()};ctx.save();
+  d.kn.forEach(k=>Dt(k,'#f0f',4));
+  L(d.p0,d.p0.clone().add(d.axH.clone().multiplyScalar(d.l9*1.3)),'#ff0');   // yellow: hand direction
+  if(d.arm)L(d.p0,d.p0.clone().sub(d.arm.clone().multiplyScalar(d.l9*1.3)),'#0f0');   // green: forearm from pose model
+  L(d.p0,d.p0.clone().sub(d.ax.clone().multiplyScalar(d.l9*1.3)),'#0ff');   // cyan: direction the watch is pushed along
+  Dt(d.p0,'#f00',6);Dt(d.pos,'#fff',5);ctx.restore()}
+renderShop();loop();boot();
+</script>
+</body>
+</html>

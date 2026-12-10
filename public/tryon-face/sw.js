@@ -1,5 +1,5 @@
 // Saves the try-on engine on the visitor's device so every later visit opens instantly.
-const C='aurelle-v1';
+const C='aurelle-face-v1';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{

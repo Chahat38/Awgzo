@@ -47,4 +47,9 @@ Keep this file internal (not linked in the public UI). Replace or verify each it
       `src/data/projects.ts`; project pages now show the WebP poster only. Supply compressed
       H.264 MP4 + WebM files under `public/videos/` and re-add `videoUrl` per project.
 
+12. **Try-On Demo Catalogue (TODO)**
+    - `public/tryon-face/` and `public/tryon-hands/` use the placeholder demo brand
+      "Aurelle". Swap in the client's real brand and catalogue before promoting the demos.
+    - Demo prices were removed on purpose; the demos no longer show any Rs/PKR amounts.
+
 

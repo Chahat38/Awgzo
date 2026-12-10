@@ -1,5 +1,7 @@
-# AR Try-On static demo — correct MIME types for model / engine assets
+# AWGZO demo: correct MIME types for 3D model and tracking engine assets
 AddType model/gltf-binary .glb
 AddType application/wasm .wasm
 AddType text/javascript .mjs
 AddType application/octet-stream .task
+
+DirectoryIndex index.html
