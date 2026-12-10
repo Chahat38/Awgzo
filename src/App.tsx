@@ -165,7 +165,7 @@ function AppShell() {
 
       {heavyReady && (
         <Suspense fallback={null}>
-          <SirAssistant ready={loaded} autoVoice={false} />
+          <SirAssistant ready={loaded} autoVoice />
         </Suspense>
       )}
 

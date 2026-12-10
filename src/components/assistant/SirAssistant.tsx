@@ -186,17 +186,10 @@ export default function SirAssistant({
     const runAuto = () => {
       if (!autoVoice || autoDone || disposed || !readyRef.current) return;
       autoDone = true;
-      // only when the Hero section is on screen (Home page); wait a moment for it to mount
-      let tries = 0;
-      const attempt = () => {
-        if (disposed) return;
-        if (document.getElementById('hero')) {
-          if (!activeId) startHeroNow(true);
-        } else if (tries++ < 20) {
-          window.setTimeout(attempt, 150);
-        }
-      };
-      attempt();
+      // Never fetch the ~600 KB Hero recording during page load: start it on
+      // the visitor's first gesture instead. It plays once, with the browser
+      // voice as fallback if the file is missing.
+      armGesture();
     };
     autoRef.current = autoVoice ? runAuto : null;
 

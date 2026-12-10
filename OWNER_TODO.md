@@ -42,3 +42,9 @@ Keep this file internal (not linked in the public UI). Replace or verify each it
       (`/index.php`, `/home`, `/about-us`, `/contact-us`, `/services-2`). Append the full list
       of old URLs from Google Search Console once exported.
 
+11. **Case-Study Demo Videos (TODO)**
+    - The four legacy `wp-content/*.mp4` demo clips returned 404 and were removed from
+      `src/data/projects.ts`; project pages now show the WebP poster only. Supply compressed
+      H.264 MP4 + WebM files under `public/videos/` and re-add `videoUrl` per project.
+
+
