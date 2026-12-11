@@ -22,9 +22,15 @@ Keep this file internal (not linked in the public UI). Replace or verify each it
    - Currently `AWGZO_PROJECTS` contains verified AR and Web items only, so the `VR` filter tab stays hidden automatically.
    - Add real `kind: 'VR'` project entries once VR case-study videos/imagery are ready; the `VR` filter chip will appear automatically.
 
-6. **Real Team Members (`src/data/team.ts`)**
-   - Populate `AWGZO_TEAM` with real team member names, roles, bios, photos, and social links.
-   - While `AWGZO_TEAM` is empty, the Team section and Team navbar link stay hidden automatically (preview dummy members only via `?demo=1` during local development).
+6. **Team Members & Photos (`src/data/team.ts`)**
+   - `AWGZO_TEAM` is populated with the eight real team members, roles, bios and social links.
+   - Photos live in `public/images/team/` as `*-v2.webp`. The `-v2` suffix is required:
+     Hostinger's hcdn ignores query strings and otherwise keeps old photo bytes for a year.
+   - To replace a photo, export a new WebP (max ~900px, quality ~82) under a **new
+     filename** (e.g. `chahat-v3.webp`), update the matching entry in `src/data/team.ts`
+     **and** the `TEAM` map in `public/site-fixes.js`, then rebuild/redeploy.
+   - Do not overwrite an existing filename: the CDN keeps serving the old bytes. If you
+     must reuse a name, purge the Hostinger CDN cache for the domain after uploading.
 
 7. **Contact Form Endpoint (`.env` / `VITE_FORM_ENDPOINT`)**
    - Set `VITE_FORM_ENDPOINT` (e.g. `/api/contact` or a Formspree/Resend endpoint) in environment secrets before launch. Until configured, submitting the form directs visitors to `hello@awgzo.com` and Calendly.
@@ -51,5 +57,21 @@ Keep this file internal (not linked in the public UI). Replace or verify each it
     - `public/tryon-face/` and `public/tryon-hands/` use the placeholder demo brand
       "Aurelle". Swap in the client's real brand and catalogue before promoting the demos.
     - Demo prices were removed on purpose; the demos no longer show any Rs/PKR amounts.
+
+13. **Hosted Demo Routes (`.htaccess`)**
+    - `tryon-face`, `tryon-hands`, `ar-tourist-guide`, `ar-chemist-lab` and
+      `ar-bowling-game` are separate apps that rely on relative `./assets/...` paths.
+    - The root `.htaccess` forces a trailing slash on these folders and serves their own
+      `index.html`. Do not add them to the generic "strip trailing slash" rule: the demo
+      then loads from the site root (blank page) or loops between `/demo` and `/demo/`.
+    - Product pages link to them with `?v=2` as extra cache-busting; the server ignores
+      the query string.
+
+14. **`public/site-fixes.js` (post-deploy patch)**
+    - Keeps already-cached JS chunks from showing the old team JPEGs: it rewrites any
+      `/images/team/*.jpeg|png` image to the current `*-v2.webp` file and points demo
+      links at the slash-safe demo URLs.
+    - Loaded with `defer` from every pre-rendered page. Keep it in the repo while older
+      chunks may still be cached; remove it once all visitors are on the current build.
 
 

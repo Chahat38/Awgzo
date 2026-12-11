@@ -18,7 +18,7 @@ export const AWGZO_TEAM: TeamMember[] = [
     name: 'Ahmad Waleed',
     role: 'Founder & CEO | XR Director',
     bio: 'Founder and CEO directing AR, VR and XR strategy and immersive product development.',
-    image: '/images/team/ahmad-waleed.jpeg',
+    image: '/images/team/ahmad-waleed-v2.webp',
     links: {
       linkedin: 'https://www.linkedin.com/company/awgzo/',
       instagram: 'https://www.instagram.com/awgzo/',
@@ -30,7 +30,7 @@ export const AWGZO_TEAM: TeamMember[] = [
     name: 'Mian Behzad Nadeem',
     role: 'Co-Founder & Experience Designer',
     bio: 'Co-founder and experience designer shaping immersive AR, VR and WebXR experiences and creative direction.',
-    image: '/images/team/mian-behzad.jpeg',
+    image: '/images/team/mian-behzad-v2.webp',
     links: {
       linkedin: 'https://www.linkedin.com/company/awgzo/',
       instagram: 'https://www.instagram.com/awgzo/',
@@ -42,7 +42,7 @@ export const AWGZO_TEAM: TeamMember[] = [
     name: 'Chahat',
     role: 'Lead Creative Developer (WebXR & 3D)',
     bio: 'Lead creative developer for WebXR and 3D experiences on the AWGZO site.',
-    image: '/images/team/chahat.jpeg',
+    image: '/images/team/chahat-v2.webp',
     links: {
       linkedin: 'https://www.linkedin.com/company/awgzo/',
       instagram: 'https://www.instagram.com/awgzo/',
@@ -54,7 +54,7 @@ export const AWGZO_TEAM: TeamMember[] = [
     name: 'Shawal Manzoor',
     role: 'Web Developer',
     bio: 'Web developer building responsive sites and e-commerce pages at AWGZO.',
-    image: '/images/team/shawal.png',
+    image: '/images/team/shawal-v2.webp',
     links: {
       linkedin: 'https://www.linkedin.com/company/awgzo/',
       instagram: 'https://www.instagram.com/awgzo/',
@@ -66,7 +66,7 @@ export const AWGZO_TEAM: TeamMember[] = [
     name: 'Remsha',
     role: 'Web Developer',
     bio: 'Web developer turning designs into accessible, clean interfaces across devices.',
-    image: '/images/team/remsha.jpeg',
+    image: '/images/team/remsha-v2.webp',
     links: {
       linkedin: 'https://www.linkedin.com/company/awgzo/',
       instagram: 'https://www.instagram.com/awgzo/',
@@ -78,7 +78,7 @@ export const AWGZO_TEAM: TeamMember[] = [
     name: 'Fatima Huma',
     role: 'Digital Marketing Executive',
     bio: 'Digital marketing executive supporting campaigns and content for AR, VR and web services.',
-    image: '/images/team/fatima.jpeg',
+    image: '/images/team/fatima-v2.webp',
     links: {
       linkedin: 'https://www.linkedin.com/company/awgzo/',
       instagram: 'https://www.instagram.com/awgzo/',
@@ -90,7 +90,7 @@ export const AWGZO_TEAM: TeamMember[] = [
     name: 'Mohid',
     role: 'Lead Executive',
     bio: 'Lead executive finding and qualifying enquiries for AR, VR and web services.',
-    image: '/images/team/mohid.jpeg',
+    image: '/images/team/mohid-v2.webp',
     links: {
       linkedin: 'https://www.linkedin.com/company/awgzo/',
       instagram: 'https://www.instagram.com/awgzo/',
@@ -102,7 +102,7 @@ export const AWGZO_TEAM: TeamMember[] = [
     name: 'Saeed',
     role: 'SEO Executive',
     bio: 'SEO executive improving visibility for AR VR XR and web service pages.',
-    image: '/images/team/saeed.jpeg',
+    image: '/images/team/saeed-v2.webp',
     links: {
       linkedin: 'https://www.linkedin.com/company/awgzo/',
       instagram: 'https://www.instagram.com/awgzo/',

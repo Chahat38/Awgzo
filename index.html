@@ -122,5 +122,19 @@
   <body class="bg-[#10191f] text-white antialiased selection:bg-[#e86d22] selection:text-[#10191f]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+  <script>
+(function(){
+  if(location.pathname!=="/"&&location.pathname!=="/index.html")return;
+  var a=new Audio("/audio/hero-dramatic.mp3");a.preload="auto";window.__awgzoHeroAudio=a;
+  var events=["pointerdown","touchstart","keydown","wheel","scroll"];
+  function off(){events.forEach(function(e){window.removeEventListener(e,go,true)})}
+  function go(){a.play().then(off).catch(function(){})}
+  a.play().catch(function(){events.forEach(function(e){window.addEventListener(e,go,{capture:true,passive:true})})});
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("[data-assistant-trigger]")){a.pause()}
+  },true);
+})();
+</script>
+    <script defer src="/site-fixes.js"></script>
   </body>
 </html>

@@ -2,6 +2,7 @@
 # Deployed as /public_html/.htaccess together with the Vite `dist` build.
 
 Options -MultiViews
+DirectorySlash Off
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
@@ -24,6 +25,19 @@ ErrorDocument 404 /404.html
   RewriteRule ^contact-us/?$ /contact [L,R=301,NC]
   RewriteRule ^services-2/?$ /services [L,R=301,NC]
   # TODO(seo): append the full legacy URL list from Search Console once supplied.
+
+  # 3a. Hosted demos are separate apps with relative asset paths. They must
+  #     keep the trailing slash, otherwise ./assets/... resolves from the site
+  #     root (blank demo) and their own .htaccess re-adds the slash forever.
+  RewriteRule ^(tryon-face|tryon-hands|ar-tourist-guide|ar-chemist-lab|ar-bowling-game)$ /$1/ [L,R=301]
+  RewriteRule ^(tryon-face|tryon-hands|ar-tourist-guide|ar-chemist-lab|ar-bowling-game)/$ $1/index.html [L]
+
+  # 3b. Clean permalinks: /about/ -> /about (301), and /about is served from
+  #     /about/index.html without Apache redirecting back to /about/.
+  RewriteRule ^(.+)/$ /$1 [L,R=301]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ $1/index.html [L]
 
   # 4. Legacy `?section=` links are handled by the SPA (history.replaceState).
   #    No catch-all rewrite: pre-rendered routes exist as real files, and any
