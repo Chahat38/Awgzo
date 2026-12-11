@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
+﻿import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import { getTeamMembers } from '../../data/team';
 import { useReality } from '../../context/RealityContext';
 
@@ -442,7 +442,7 @@ export function Team() {
                     className="ph-fill"
                     style={{
                       backgroundImage: `url("${m.image}")`,
-                      objectPosition: m.id === 'member-05' ? 'center 6%' : undefined,
+                      objectPosition: m.id === 'member-04' ? 'center 18%' : m.id === 'member-05' ? 'center 6%' : undefined,
                     }}
                   />
                   <img
@@ -450,7 +450,7 @@ export function Team() {
                     alt={m.name}
                     decoding="async"
                     draggable={false}
-                    style={m.id === 'member-05' ? { objectPosition: 'center 6%' } : undefined}
+                    style={m.id === 'member-04' ? { objectPosition: 'center 18%' } : m.id === 'member-05' ? { objectPosition: 'center 6%' } : undefined}
                   />
                 </>
               ) : (
@@ -475,3 +475,4 @@ export function Team() {
     </section>
   );
 }
+

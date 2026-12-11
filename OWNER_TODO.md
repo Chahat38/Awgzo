@@ -66,14 +66,15 @@ Keep this file internal (not linked in the public UI). Replace or verify each it
     - The root `.htaccess` forces a trailing slash on these folders and serves their own
       `index.html`. Do not add them to the generic "strip trailing slash" rule: the demo
       then loads from the site root (blank page) or loops between `/demo` and `/demo/`.
-    - Product pages link to them with `?v=2` as extra cache-busting; the server ignores
-      the query string.
+    - Product pages link to them as clean folder URLs (`/tryon-face/`) with no query
+      string or fragment.
 
-14. **`public/site-fixes.js` (post-deploy patch)**
-    - Keeps already-cached JS chunks from showing the old team JPEGs: it rewrites any
-      `/images/team/*.jpeg|png` image to the current `*-v2.webp` file and points demo
-      links at the slash-safe demo URLs.
-    - Loaded with `defer` from every pre-rendered page. Keep it in the repo while older
-      chunks may still be cached; remove it once all visitors are on the current build.
+14. **`public/site-fixes-v2.js` (post-deploy patch)**
+    - Keeps already-cached JS chunks in sync: it rewrites any
+      `/images/team/*.jpeg|png` image to the current `*-v2.webp` file, applies the
+      Remsha photo crop, and strips `?v=2` from demo links so they stay clean folder
+      URLs.
+    - Loaded with `defer` from every pre-rendered page. Use a new filename (v2, v3, ...)
+      when changing this file: the one-year asset cache otherwise keeps the old copy.
 
 
