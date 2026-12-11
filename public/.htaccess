@@ -75,6 +75,15 @@ ErrorDocument 404 /404.html
   </FilesMatch>
 </IfModule>
 
+
+# Team photos are replaced by hand; keep their cache short so a new file
+# with the same name appears without waiting for the one-year asset cache.
+<IfModule mod_headers.c>
+  <FilesMatch "-v[0-9]+\.(webp|jpe?g|png)$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
 # Compression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml

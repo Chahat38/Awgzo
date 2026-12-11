@@ -29,8 +29,10 @@ Keep this file internal (not linked in the public UI). Replace or verify each it
    - To replace a photo, export a new WebP (max ~900px, quality ~82) under a **new
      filename** (e.g. `chahat-v3.webp`), update the matching entry in `src/data/team.ts`
      **and** the `TEAM` map in `public/site-fixes.js`, then rebuild/redeploy.
-   - Do not overwrite an existing filename: the CDN keeps serving the old bytes. If you
-     must reuse a name, purge the Hostinger CDN cache for the domain after uploading.
+   - Versioned photos (`-v2`, `-v3`, ...) are served with a **5-minute** cache, so a new
+     filename goes live within minutes. Older filenames already kept for a year by the
+     CDN can keep serving the old bytes; purge the Hostinger CDN cache if you overwrite
+     one of those instead of using a new name.
 
 7. **Contact Form Endpoint (`.env` / `VITE_FORM_ENDPOINT`)**
    - Set `VITE_FORM_ENDPOINT` (e.g. `/api/contact` or a Formspree/Resend endpoint) in environment secrets before launch. Until configured, submitting the form directs visitors to `hello@awgzo.com` and Calendly.
