@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>AR Chemistry Practical Lab</title>
+    <meta name="description" content="Interactive WebXR augmented reality and 3D chemistry practical laboratory with procedural apparatus, guided experiments, and real-time chemical reaction simulations." />
+    <meta property="og:title" content="AR Chemistry Practical Lab" />
+    <meta property="og:description" content="Interactive WebXR augmented reality and 3D chemistry practical laboratory with guided steps and real-time chemical simulations." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three.js">
+    <link rel="stylesheet" crossorigin href="./assets/index.css">
+      <link rel="canonical" href="https://awgzo.com/products/ar-chemist-lab/" />
+<link rel="stylesheet" href="/assets/demo-shell.css">
+</head>
+  <body class="bg-[#07111d] text-slate-100 antialiased selection:bg-[#4ee0b5]/30 selection:text-white overflow-hidden h-dvh w-screen awgzo-demo awgzo-demo-lab">
+<div class="awgzo-demo-bar" role="navigation" aria-label="AWGZO demo navigation">
+  <div class="awgzo-demo-bar-left">
+    <a class="awgzo-demo-brand" href="/" aria-label="AWGZO home"><img src="/favicon.webp" alt="AWGZO" width="120" height="36" class="awgzo-demo-logo"></a>
+    <span class="awgzo-demo-divider" aria-hidden="true"></span>
+    <span class="awgzo-demo-chip"><span class="awgzo-demo-chip-dot" aria-hidden="true"></span>AR Chemistry Lab</span>
+  </div>
+  <div class="awgzo-demo-bar-right">
+    <a class="awgzo-demo-back" href="/products/ar-chemist-lab/"><span class="awgzo-demo-back-full">← Back to product page</span><span class="awgzo-demo-back-short">← Product</span></a>
+    <a class="awgzo-demo-cta" href="/contact/">Book a free call</a>
+  </div>
+</div>
+    <!-- Optional Camera Background Video (for non-WebXR Camera Background Mode) -->
+    <video id="camera-bg-video" class="fixed inset-0 w-full h-dvh object-cover hidden pointer-events-none z-0" autoplay playsinline muted></video>
+
+    <!-- WebGL Canvas Host -->
+    <div id="webgl-host" class="fixed inset-0 w-full h-dvh z-10 touch-none"></div>
+
+    <!-- Menu Screen (Rendered outside XR DOM overlay, fades when entering lab) -->
+    <div id="menu-root" class="fixed inset-0 h-dvh z-30 overflow-y-auto overscroll-contain touch-pan-y"></div>
+
+    <!-- Persistent WebXR DOM Overlay Root -->
+    <div id="ar-overlay-root" class="fixed inset-0 h-dvh z-20 pointer-events-none hidden touch-none"></div>
+
+    <a href="https://awgzo.com/products/ar-chemist-lab/" id="awgzo-back" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483647;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;background:rgba(16,25,31,.82);color:#f7f8f7;font:600 12px/1 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;text-decoration:none;border:1px solid rgba(247,248,247,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.35)">← AWGZO Demo</a>
+</body>
+</html>

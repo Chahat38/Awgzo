@@ -1,0 +1,70 @@
+# AWGZO - Apache config (Hostinger / production)
+# Deployed as document root (public_html).
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Block dev/internal files if they ever appear under web root.
+<FilesMatch "(^\.env|\.git|bun\.lock|package-lock\.json|package\.json|composer\.lock|MERGE\.md|metadata\.json|OWNER_TODO\.md|vite\.config\.ts|tsconfig\.json|server\.ts|vercel\.json)$">
+  Require all denied
+</FilesMatch>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(self), microphone=(self), geolocation=(self)"
+  Header always set Strict-Transport-Security "max-age=86400"
+  Header always unset X-Robots-Tag
+</IfModule>
+
+# Correct MIME types for 3D / WebXR demos
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
+  AddType text/javascript .mjs
+  AddType model/gltf-binary .glb
+  AddType model/gltf+json .gltf
+  AddType audio/mpeg .mp3
+  AddType image/webp .webp
+  AddType video/mp4 .mp4
+</IfModule>
+
+# Caching
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|mjs|css|woff2?|webp|png|jpe?g|svg|ico|glb|gltf|wasm|mp3|mp4)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml image/svg+xml application/wasm
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # SEO permalinks: old try-on product URLs permanently move to keyword-rich URLs
+  RewriteRule ^products/tryon-face/?$ /products/virtual-try-on-face/ [R=301,L,NC]
+  RewriteRule ^products/tryon-hands/?$ /products/virtual-try-on-hands/ [R=301,L,NC]
+  # Remove /index.html duplicates: /index.html -> / and /about/index.html -> /about/
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L,NE]
+  RewriteCond %{THE_REQUEST} \s/+(.+/)index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L,NE]
+  # /work was a folder with no page: send visitors to the portfolio section
+  RewriteRule ^work/?$ /#portfolio-showcase [R=301,L,NE]
+  # Serve real files/directories directly (so /admin/login.php, /api/*.php are NOT rewritten)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  # Map extensionless API calls used by the built frontend to the real PHP files.
+  RewriteRule ^api/(contact|newsletter|unsubscribe)$ /api/$1.php [L]
+  # If you later use a SPA router for non-PHP pages, add rules carefully below; do NOT rewrite .php or existing paths.
+</IfModule>

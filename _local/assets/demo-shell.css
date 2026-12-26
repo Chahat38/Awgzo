@@ -1,0 +1,96 @@
+/* AWGZO demo shell — shared top bar and theme for product demo pages */
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-400.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/poppins-400.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/poppins-500.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/poppins-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/poppins-700.woff2') format('woff2')}
+
+body.awgzo-demo{--awgzo-bar-h:58px;--awgzo-black:#10191f;--awgzo-panel:#141e25;--awgzo-orange:#e86d22;--awgzo-orange-bright:#ee8a52;--awgzo-white:#f7f8f7;--awgzo-muted:#9fa3a5}
+@media(max-width:640px){body.awgzo-demo{--awgzo-bar-h:50px}}
+
+/* Old floating back chip is replaced by the top bar */
+#awgzo-back{display:none!important}
+
+/* Shared top bar */
+.awgzo-demo-bar{position:fixed;top:0;left:0;right:0;height:var(--awgzo-bar-h);z-index:2147483646;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(14px,3vw,28px);background:rgba(16,25,31,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(247,248,247,.1);box-sizing:border-box;font-family:Poppins,system-ui,sans-serif;font-weight:400;color:#f7f8f7;line-height:1;text-align:left}
+.awgzo-demo-bar *{box-sizing:border-box}
+.awgzo-demo-bar-left{display:flex;align-items:center;gap:14px;min-width:0}
+.awgzo-demo-bar-right{display:flex;align-items:center;gap:10px;flex:none}
+.awgzo-demo-brand{font-family:'Bebas Neue',Impact,sans-serif;font-size:27px;font-weight:400;letter-spacing:.07em;color:#f7f8f7;text-decoration:none;line-height:1;display:inline-flex;align-items:center;gap:6px;flex:none}
+.awgzo-demo-brand:hover{color:#ee8a52}
+.awgzo-demo-logo{display:block;height:46px;width:auto;max-width:60px;object-fit:contain;margin-top:2px}
+@media(max-width:640px){.awgzo-demo-logo{height:38px}}
+.awgzo-demo-brand-dot{width:6px;height:6px;border-radius:50%;background:#e86d22;display:inline-block;margin-top:5px}
+.awgzo-demo-divider{width:1px;height:22px;background:rgba(247,248,247,.16);flex:none}
+.awgzo-demo-chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#d7dbdd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.awgzo-demo-chip-dot{width:7px;height:7px;border-radius:50%;background:#e86d22;flex:none}
+.awgzo-demo-back{display:inline-flex;align-items:center;font-size:13px;font-weight:500;color:#c9cfd2;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(247,248,247,.16);transition:color .2s,border-color .2s;white-space:nowrap}
+.awgzo-demo-back:hover{color:#fff;border-color:rgba(247,248,247,.4)}
+.awgzo-demo-back-short{display:none}
+.awgzo-demo-cta{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:#fff;background:#e86d22;text-decoration:none;padding:9px 16px;border-radius:999px;transition:background .2s;white-space:nowrap;letter-spacing:.01em}
+.awgzo-demo-cta:hover{background:#ee8a52}
+@media(max-width:760px){.awgzo-demo-back-full{display:none}.awgzo-demo-back-short{display:inline}}
+@media(max-width:640px){.awgzo-demo-chip,.awgzo-demo-divider{display:none}.awgzo-demo-brand{font-size:23px}.awgzo-demo-bar{padding:0 12px;gap:8px}.awgzo-demo-bar-right{gap:6px}.awgzo-demo-back,.awgzo-demo-cta{padding:8px 12px;font-size:12px}}
+
+/* ---------- Try-on demos (tryon-face, tryon-hands) ---------- */
+body.awgzo-demo-tryon{background:#10191f!important;color:#f7f8f7!important;font-family:Poppins,system-ui,sans-serif!important;padding-top:var(--awgzo-bar-h)}
+body.awgzo-demo-tryon h1,body.awgzo-demo-tryon h2,body.awgzo-demo-tryon h3,body.awgzo-demo-tryon .card-name{font-family:'Bebas Neue',Impact,sans-serif!important;font-weight:400!important;letter-spacing:.025em;line-height:1.02!important}
+body.awgzo-demo-tryon .hero{padding:66px 5vw 46px;background:radial-gradient(circle at 50% 0,#1d2c36 0,transparent 72%)}
+body.awgzo-demo-tryon .hero h1{font-size:clamp(52px,8.5vw,104px);color:#f7f8f7}
+body.awgzo-demo-tryon .hero p{color:#9fa3a5;font-size:16px;max-width:600px}
+body.awgzo-demo-tryon .btn{font-family:Poppins,sans-serif;font-weight:500;background:#e86d22;color:#fff;letter-spacing:.02em}
+body.awgzo-demo-tryon .btn:hover{background:#ee8a52}
+body.awgzo-demo-tryon .btn.ghost{background:transparent;color:#f7f8f7;border:1px solid rgba(247,248,247,.3)}
+body.awgzo-demo-tryon .btn.ghost:hover{background:#f7f8f7;color:#10191f}
+body.awgzo-demo-tryon .studio{background:#141e25;border-top:1px solid rgba(247,248,247,.08);border-bottom:1px solid rgba(247,248,247,.08)}
+body.awgzo-demo-tryon .side h2{font-size:42px;color:#f7f8f7;margin-bottom:10px}
+body.awgzo-demo-tryon .side p{color:#b9bfc2}
+body.awgzo-demo-tryon .controls .btn.ghost{background:transparent;color:#f7f8f7;border:1px solid rgba(247,248,247,.3)}
+body.awgzo-demo-tryon .controls .btn.ghost:hover{background:#f7f8f7;color:#10191f}
+body.awgzo-demo-tryon .chip{background:rgba(247,248,247,.06);border:1px solid rgba(247,248,247,.08)}
+body.awgzo-demo-tryon .adj input{accent-color:#e86d22}
+body.awgzo-demo-tryon .adj .btn.ghost{background:transparent;color:#f7f8f7;border:1px solid rgba(247,248,247,.3);padding:6px;font-size:12px}
+body.awgzo-demo-tryon #shop{padding-top:64px}
+body.awgzo-demo-tryon h2.title{font-size:56px;color:#f7f8f7}
+body.awgzo-demo-tryon .tab{font-family:Poppins,sans-serif;background:#141e25;color:#f7f8f7;border:1px solid rgba(247,248,247,.16)}
+body.awgzo-demo-tryon .tab.on{background:#e86d22;border-color:#e86d22;color:#fff}
+body.awgzo-demo-tryon .card{background:#141e25;border-color:rgba(247,248,247,.1)}
+body.awgzo-demo-tryon .card:hover{box-shadow:0 18px 40px rgba(0,0,0,.45)}
+body.awgzo-demo-tryon .card.on{outline:2px solid #e86d22}
+body.awgzo-demo-tryon .card .ph{background:linear-gradient(160deg,#f4f1ec,#e4dfd6)}
+body.awgzo-demo-tryon .card small{color:#e86d22}
+body.awgzo-demo-tryon .card .row .btn{padding:10px 8px;font-size:13px}
+body.awgzo-demo-tryon #grid>p{color:#9fa3a5!important}
+body.awgzo-demo-tryon #toast{background:#e86d22}
+body.awgzo-demo-tryon footer{color:#9fa3a5;border-top:1px solid rgba(247,248,247,.1)}
+body.awgzo-demo-tryon #boot{background:rgba(16,25,31,.94)}
+body.awgzo-demo-tryon #boot .bar i{background:#e86d22}
+body.awgzo-demo-tryon #msg{background:rgba(16,25,31,.88)}
+body.awgzo-demo-tryon #hint{color:rgba(247,248,247,.6)}
+
+/* ---------- AR Tourist Guide ---------- */
+body.awgzo-demo-tourist{background:#10191f!important;font-family:Poppins,system-ui,sans-serif!important}
+body.awgzo-demo-tourist #root{margin-top:var(--awgzo-bar-h);height:calc(100% - var(--awgzo-bar-h))}
+body.awgzo-demo-tourist .h-screen{height:100%!important}
+body.awgzo-demo-tourist h1,body.awgzo-demo-tourist h2,body.awgzo-demo-tourist h3{font-family:'Bebas Neue',Impact,sans-serif!important;font-weight:400!important;letter-spacing:.03em}
+
+/* ---------- AR Chemistry Lab ---------- */
+body.awgzo-demo-lab{background:#10191f!important;font-family:Poppins,system-ui,sans-serif!important}
+body.awgzo-demo-lab #ar-overlay-root{top:var(--awgzo-bar-h)!important;height:calc(100dvh - var(--awgzo-bar-h))!important}
+body.awgzo-demo-lab #menu-root{top:0!important;height:100dvh!important}
+body.awgzo-demo-lab h1,body.awgzo-demo-lab h2,body.awgzo-demo-lab h3{font-family:'Bebas Neue',Impact,sans-serif!important;font-weight:400!important;letter-spacing:.03em}
+body.awgzo-demo-lab .lab-backdrop-scene{background:radial-gradient(circle at 18% 18%,rgba(232,109,34,.24) 0%,transparent 46%),radial-gradient(circle at 84% 26%,rgba(232,109,34,.12) 0%,transparent 48%),linear-gradient(155deg,#0b141b 0%,#10191f 52%,#0c151b 100%)}
+
+/* ---------- AR Bowling Game (PinDrop AR) ---------- */
+body.awgzo-demo-bowling{background:#10191f!important}
+body.awgzo-demo-bowling #app{top:var(--awgzo-bar-h)!important;height:calc(var(--app-height,100dvh) - var(--awgzo-bar-h))!important;background:#10191f}
+body.awgzo-demo-bowling #ui{top:var(--awgzo-bar-h)!important}
+body.awgzo-demo-bowling .screen-start{background:radial-gradient(circle at 50% 35%,rgba(232,109,34,.16) 0%,transparent 55%),#10191f}
+body.awgzo-demo-bowling .screen-modal{background:radial-gradient(circle at 50% 35%,rgba(232,109,34,.10) 0%,transparent 55%),rgba(16,25,31,.96)}
+body.awgzo-demo-bowling .modal-box{background:#141e25;border:1px solid rgba(247,248,247,.12);color:#f7f8f7}
+body.awgzo-demo-bowling .modal-box h2,body.awgzo-demo-bowling .start-box h1,body.awgzo-demo-bowling .levels-box h2{font-family:'Bebas Neue',Impact,sans-serif!important;font-weight:400!important;letter-spacing:.03em;color:#f7f8f7}
+body.awgzo-demo-bowling .modal-box p{color:#b9bfc2}
+body.awgzo-demo-bowling .btn{font-family:Poppins,sans-serif;border-radius:999px}
+body.awgzo-demo-bowling .btn-primary{background:#e86d22;border-color:#e86d22;color:#fff}
+body.awgzo-demo-bowling .btn-outline{background:transparent;color:#f7f8f7;border:1px solid rgba(247,248,247,.3)}
+body.awgzo-demo-bowling .icon-btn{color:#f7f8f7}
